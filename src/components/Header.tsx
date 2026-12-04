@@ -4,7 +4,6 @@ import { Language } from "@/i18n/translations";
 import { Moon, Sun, Menu, X, Download, ChevronDown, FileText, BookOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 import GrowingVine from "./decorative/GrowingVine";
-import { generatePortfolioPDF } from "@/lib/generatePDF";
 import { generateCompactPDF } from "@/lib/generateCompactPDF";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -21,6 +20,12 @@ const BookStack = () => (
         <rect x="22" y="3" width="2" height="5" fill="#CC998D" rx="0.5" />
     </svg>
 );
+
+// Portfólio completo: PDF pronto em public/pdf, gerado por `npm run build:portfolio-pdf`.
+const PORTFOLIO_PDF: Record<Language, string> = {
+    pt: "pdf/Ana_Carolina_Portfolio.pdf",
+    en: "pdf/Ana_Carolina_Portfolio_EN.pdf",
+};
 
 const Header = () => {
     const { language, setLanguage, t } = useLanguage();
@@ -52,9 +57,11 @@ const Header = () => {
                 <FileText className="w-4 h-4 mr-2" />
                 {t.nav.downloadCompact}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => generatePortfolioPDF(language)} className="cursor-pointer">
-                <BookOpen className="w-4 h-4 mr-2" />
-                {t.nav.downloadFull}
+            <DropdownMenuItem asChild className="cursor-pointer">
+                <a href={PORTFOLIO_PDF[language]} download>
+                    <BookOpen className="w-4 h-4 mr-2" />
+                    {t.nav.downloadFull}
+                </a>
             </DropdownMenuItem>
         </>
     );

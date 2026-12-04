@@ -11,15 +11,15 @@ export const en: Translations = {
         downloadFull: "Full version",
     },
     hero: {
-        title: "Strategic Design. Scalable Architecture.",
+        title: "From requirements to production code.",
         subtitle:
-            "UX/UI Designer & Full Stack Developer — Turning complex business rules into high-performance systems and fluid user experiences.",
+            "Full Stack Developer (React, React Native, NestJS and TypeScript) with a strong product and UX/UI background. I build complete products, from prototype to cloud.",
         cta: "View Projects",
     },
     about: {
         title: "My Journey",
         intro:
-            "A journey of continuous growth, transforming complex problems into intuitive and scalable digital solutions over 4+ years of experience.",
+            "I have been building software since 2022. Along the way I spent years working between design and engineering, and that product mindset is what I now bring to the systems I build and run in production.",
         timeline: [
             {
                 year: "2017 - 2021",
@@ -39,16 +39,16 @@ export const en: Translations = {
             },
             {
                 year: "2022 - 2026",
-                title: "UX/UI Designer & Developer",
+                title: "Developer & Product Designer",
                 institution: "Datavence",
                 description:
-                    "Architecting and building strategic technologies for the political sector, strengthening governance and transparency through tech.",
+                    "I started as a web developer building systems for the compliance and electoral sectors, then moved to a product and UX/UI focus. This is where the product mindset I use in my current projects comes from.",
                 type: "work",
                 highlights: [
-                    "Designed and implemented scalable systems for entity management and efficient fundraising strategies.",
-                    "Developed complex analytical dashboards for data-driven decision making.",
+                    "End-to-end web systems development, from database modeling to the front end (PHP, JavaScript, PostgreSQL).",
+                    "Requirements engineering and design of complex analytical dashboards, bridging product and development.",
                 ],
-                impact: "Modernization of National Political Infrastructure",
+                impact: "Engineering foundation and product mindset",
             },
             {
                 year: "2025 - 2026",
@@ -62,6 +62,33 @@ export const en: Translations = {
                     "Created inclusive and cognitively friendly interfaces for healthcare professionals in high-pressure environments.",
                 ],
                 impact: "Efficiency and Humanization in Public Health",
+            },
+            {
+                year: "2026 - Present",
+                title: "Freelance Full Stack Developer",
+                institution: "Tô Aqui Web · Massas São José · Método LG",
+                description:
+                    "I own three products for real clients end to end: product, design, development, infrastructure and maintenance.",
+                type: "work",
+                highlights: [
+                    "Massas São José: mobile-first ordering PWA that has processed 2,300+ orders.",
+                    "Tô Aqui Web: marketplace live in production, with a React Native app, NestJS API, payments and deployment on Google Cloud Run.",
+                    "Método LG: course platform for police entrance exams, with a NestJS API, three React apps and unit and e2e tests.",
+                ],
+                impact: "Complete products, from requirements to production",
+            },
+            {
+                year: "2026 - Present",
+                title: "Full Stack Developer",
+                institution: "IMD/UFRN · Inova Sistemas Eletrônicos",
+                description:
+                    "I work on the new version of N-Edit, a route editor for electronic bus signs, migrating the legacy system into a monorepo that unifies Inova's ecosystem.",
+                type: "work",
+                highlights: [
+                    "React, Material UI and Turborepo, with shared components, unified login (OAuth) and per-environment CI/CD.",
+                    "Technical documentation with ADRs, standardized issues and a code review workflow.",
+                ],
+                impact: "Legacy system modernization",
             },
             {
                 year: "2026 - Present",
@@ -90,6 +117,7 @@ export const en: Translations = {
                         { name: "JavaScript", explanation: "The language that brings websites to life: responsive buttons, animations, and smart forms." },
                         { name: "TypeScript", explanation: "A safer version of JavaScript that helps catch errors before a site goes live, making everything more reliable." },
                         { name: "React", explanation: "A tool for building modern and interactive interfaces — many websites you use today are built with it." },
+                        { name: "React Native", explanation: "Lets me build Android and iPhone apps with React, using a single codebase for both platforms." },
                         { name: "Next.js", explanation: "A turbocharged version of React: makes sites faster and helps them show up better in Google." },
                         { name: "Tailwind CSS", explanation: "A fast and elegant way to make sites beautiful without writing mountains of style code." },
                     ],
@@ -112,10 +140,13 @@ export const en: Translations = {
                         { name: "NestJS", explanation: "A structured way to build the hidden part of systems (servers), keeping everything working smoothly behind the scenes." },
                         { name: "Node.js", explanation: "Allows JavaScript to run on the server, the 'brain' that processes the site's information." },
                         { name: "Spring Cloud", explanation: "A set of Java tools for building large systems split into small parts that communicate with each other." },
+                        { name: "Prisma", explanation: "Connects the server to the database in a safe, organized way, tracking every change to the data structure." },
                         { name: "PostgreSQL", explanation: "A powerful and reliable database used when data must be well structured, such as records and transactions." },
                         { name: "MongoDB", explanation: "A flexible database, ideal for storing information that changes shape often." },
                         { name: "API REST", explanation: "The bridge that lets different systems exchange information, like a waiter taking orders between tables and kitchen." },
                         { name: "Docker", explanation: "Packages the system so it runs the same everywhere — from my laptop to the cloud." },
+                        { name: "CI/CD", explanation: "An automated pipeline that tests and deploys the system on every change, with no manual steps." },
+                        { name: "Automated testing", explanation: "Code that checks the system still works after every change, keeping bugs away from users." },
                     ],
                 },
                 {
@@ -193,7 +224,7 @@ export const en: Translations = {
             {
                 title: "Tô Aqui Web - Local Services Marketplace",
                 description:
-                    "Local services marketplace I conceived and built end to end — from shaping the idea and design to the mobile app, API, admin panel and cloud infrastructure.",
+                    "Local services marketplace, live in production, that I conceived and built end to end — from shaping the idea and design to the mobile app, API, admin panel and cloud infrastructure.",
                 tags: ["React Native", "NestJS", "PostgreSQL", "Docker", "Google Cloud"],
                 imgs: ["assets/img/toaqui.png"],
                 hasDemo: false,
@@ -210,6 +241,46 @@ export const en: Translations = {
                     "A CI/CD pipeline that tests, applies migrations and deploys the API automatically on every push",
                     "Resilient payments, with a fault tolerance strategy for the payment gateway based on retries, idempotency and structured log alerts",
                     "Monetization model based on credits and leads, with prices configurable by the admin",
+                ],
+                artifacts: [],
+            },
+            {
+                title: "Massas São José - Ordering System",
+                description:
+                    "Order, customer and delivery management PWA for an artisanal pasta business, published and maintained by me. It has already processed 2,300+ orders.",
+                tags: ["React", "PWA", "Node.js", "PostgreSQL"],
+                imgs: ["assets/img/massas/massas.jpg"],
+                hasDemo: false,
+                hasCode: false,
+                hasFigma: false,
+                problem:
+                    "As demand grew, the business needed a fast, organized way to record orders, control production and deliveries and keep customer history, all straight from the phone, at the pace of daily operations.",
+                solution:
+                    "I designed and built a mobile-first full stack PWA, because that is where orders actually happen: short flows, large buttons and few steps to record and track each order. The system centralizes orders, customers and delivery logistics, with a Node.js API and a PostgreSQL database. I also handle deployment and ongoing maintenance.",
+                results: [
+                    "2,300+ orders processed through the system",
+                    "Sales routes, production, cash flow and a financial dashboard with PDF export, all in one app",
+                    "Mobile-first experience: the business runs from the phone, no computer needed",
+                ],
+                artifacts: [],
+            },
+            {
+                title: "Método LG - Course Platform",
+                description:
+                    "Course platform for police entrance exam prep, with a student area, a landing page with cart and an admin panel, which I own end to end.",
+                tags: ["React", "NestJS", "Prisma", "PostgreSQL", "Vitest"],
+                imgs: ["assets/img/metodolg/inicio.jpg", "assets/img/metodolg/prova.jpg"],
+                hasDemo: false,
+                hasCode: false,
+                hasFigma: false,
+                problem:
+                    "The course needed its own platform to sell and deliver content, track student performance and unlock modules progressively, without relying on generic tools that did not fit its teaching method.",
+                solution:
+                    "I built the API in NestJS with Prisma and PostgreSQL, organized into domain modules: courses and content, a question bank, per-module exams with a passing score, student performance, orders, announcements and role-based permissions. Authentication uses HttpOnly cookie sessions, Argon2 password hashing, Google sign-in and rate limiting, and media uploads use S3 presigned URLs. The front end is a monorepo with three React apps (student, landing and admin) using TanStack Router and Query, with a typed client generated from the API's OpenAPI contract.",
+                results: [
+                    "Progressive learning path: students unlock the next module by passing the module exam",
+                    "A single contract between front and back end: the API client is generated from OpenAPI, preventing drift",
+                    "Quality backed by unit and e2e tests (Vitest) against an isolated test database",
                 ],
                 artifacts: [],
             },

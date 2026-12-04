@@ -28,11 +28,14 @@ interface Segment {
     url?: string;
 }
 
+// A bullet is plain text, or a lead (shown in bold) followed by its text.
+type Bullet = string | { lead: string; text: string };
+
 interface Experience {
     company: string;
     role: string;
     period: string;
-    bullets: string[];
+    bullets: Bullet[];
 }
 
 interface Education {
@@ -60,25 +63,25 @@ interface CompactContent {
 
 const content: Record<Language, CompactContent> = {
     pt: {
-        role: "Desenvolvedora de Software | Full-stack & UX/UI Designer",
+        role: "Desenvolvedora Full Stack | React · React Native · Node.js (NestJS) · TypeScript",
         location: "Natal, RN, Brasil",
         labels: {
             summary: "Resumo Profissional",
-            skills: "Habilidades Técnicas e Comportamentais",
+            skills: "Habilidades Técnicas",
             experience: "Experiência Profissional",
-            projects: "Principais Projetos",
+            projects: "Projetos Acadêmicos e Pessoais",
             education: "Formação Acadêmica",
         },
         summary:
-            "Desenvolvedora de Software com sólida base em engenharia full-stack e um forte diferencial estratégico em UX/UI Design. Graduada em Tecnologia da Informação e cursando Engenharia de Software, combino competências robustas em programação (React, React Native, Node.js, NestJS, TypeScript, Java) com a habilidade de projetar interfaces intuitivas, acessíveis e centradas no usuário. Atualmente atuo no Instituto Metrópole Digital (IMD/UFRN) na modernização de sistemas da Inova Sistemas Eletrônicos e desenvolvo, como freelancer, um marketplace de serviços completo — do app mobile à API. Experiência com arquitetura de informação para sistemas complexos nos setores público, de saúde e de governança, testes, esteiras de CI/CD e metodologias ágeis.",
+            "Desenvolvedora Full Stack com experiência em desenvolvimento desde 2022 e forte bagagem em produto e UX/UI, construída em 4 anos atuando entre design e engenharia. Atuo no Instituto Metrópole Digital (IMD/UFRN) na modernização dos sistemas da Inova Sistemas Eletrônicos e sou responsável, de ponta a ponta, por três produtos para clientes reais, entre eles um marketplace mobile em produção e um sistema de pedidos com mais de 2.300 pedidos processados. Trabalho com React, React Native, Node.js, NestJS, TypeScript e PostgreSQL, com testes automatizados, CI/CD, Docker e deploy em nuvem. Meu diferencial é transformar necessidades de negócio em produtos completos: do requisito e do protótipo até o código em produção.",
         skills: [
-            { label: "Front-end & Mobile", value: "React, Next.js, React Native (Expo), TypeScript, JavaScript, Material UI, Tailwind CSS." },
-            { label: "Back-end & Qualidade", value: "Node.js, NestJS, Prisma, Java, Spring Boot, Python, Testes (JUnit), Git, Monorepo (Turborepo)." },
-            { label: "Infraestrutura & DevOps", value: "Docker, CI/CD (GitHub Actions), Google Cloud Run, Cloudflare (Workers, R2)." },
-            { label: "Design & Produto", value: "Figma, FigJam, Prototipagem de Alta Fidelidade, UI/UX, Engenharia de Requisitos, Handoff Técnico, Metodologias Ágeis (Scrum/Kanban)." },
+            { label: "Front-end & Mobile", value: "React, React Native (Expo), Next.js, TypeScript, JavaScript, TanStack Router/Query, Material UI, Tailwind CSS, PWA." },
+            { label: "Back-end", value: "Node.js, NestJS, Prisma, APIs REST, OpenAPI, Java, Spring Boot, PHP, Python." },
+            { label: "Qualidade", value: "Testes unitários e e2e (Vitest, JUnit), revisão de código, ADRs, Git." },
+            { label: "Infraestrutura & DevOps", value: "Docker, CI/CD (GitHub Actions), Google Cloud Run, Cloudflare (Workers, R2), armazenamento S3, Monorepo (Turborepo, Bun workspaces)." },
             { label: "Bancos de Dados", value: "PostgreSQL, MySQL, MongoDB, Firebase." },
-            { label: "Soft Skills", value: "Comunicação Interdisciplinar, Proatividade e Iniciativa, Autonomia e Responsabilidade, Organização, Pensamento Analítico e Foco na Experiência do Usuário." },
-            { label: "Idiomas", value: "Português (Nativo), Inglês (Intermediário), Espanhol (Básico)." },
+            { label: "Produto & Design", value: "Figma, UX/UI, prototipagem de alta fidelidade, design systems, engenharia de requisitos, Scrum, Kanban." },
+            { label: "Idiomas", value: "Português (nativo), Inglês (intermediário), Espanhol (básico)." },
         ],
         experience: [
             {
@@ -86,29 +89,27 @@ const content: Record<Language, CompactContent> = {
                 role: "Desenvolvedora Full Stack",
                 period: "2026 – Atual",
                 bullets: [
-                    "Atuo na construção da nova versão do N-Edit, editor de roteiros e mensagens para os painéis eletrônicos de ônibus da Inova, portando o sistema legado para um monorepo que unifica o ecossistema de aplicações da empresa.",
-                    "Desenvolvo com React, Material UI e Turborepo, reaproveitando componentes compartilhados, login unificado (OAuth) e pipelines de CI/CD por ambiente.",
+                    "Atuo na nova versão do N-Edit, editor de roteiros e mensagens para os painéis eletrônicos de ônibus da Inova, migrando o sistema legado para um monorepo que unifica o ecossistema de aplicações da empresa.",
+                    "Desenvolvo com React, TypeScript, Material UI e Turborepo, reaproveitando componentes compartilhados, login unificado (OAuth) e pipelines de CI/CD por ambiente.",
                     "Contribuo com a documentação técnica do time por meio de ADRs, issues padronizadas e fluxo de revisão de código.",
                 ],
             },
             {
-                company: "Tô Aqui Web",
-                role: "Desenvolvedora Full Stack (Freelance)",
+                company: "Desenvolvedora Full Stack Freelance",
+                role: "Responsável de ponta a ponta: produto, design, desenvolvimento, infraestrutura e manutenção",
                 period: "2026 – Atual",
                 bullets: [
-                    "Conduzi um marketplace de serviços locais de ponta a ponta: estruturação da ideia e do modelo de negócio, requisitos, roadmap planejado em sprints, prototipação e design das telas.",
-                    "Desenvolvi o app mobile em React Native (Expo), a API em NestJS com Prisma e PostgreSQL — autenticação JWT, pagamentos via Mercado Pago com webhooks idempotentes e verificação de prestadores (KYC) com Cloudflare R2 — e o painel administrativo em React.",
-                    "Montei a infraestrutura e o CI/CD: imagem Docker multi-stage, GitHub Actions com testes e migrations automáticas e deploy no Google Cloud Run (Artifact Registry, Secret Manager, Postgres na Neon), além do painel publicado no Cloudflare Workers.",
+                    { lead: "Massas São José", text: "PWA de gestão de pedidos, clientes e logística para um negócio de massas artesanais, projetado mobile-first. Publicado e mantido por mim, já processou mais de 2.300 pedidos. Stack: React, Node.js, PostgreSQL." },
+                    { lead: "Tô Aqui Web", text: "marketplace de serviços locais publicado em produção. Desenvolvi o app mobile em React Native (Expo), a API em NestJS com Prisma e PostgreSQL (autenticação JWT, pagamentos via Mercado Pago com webhooks idempotentes, verificação de prestadores com Cloudflare R2) e o painel administrativo em React. Infraestrutura com Docker multi-stage, CI/CD no GitHub Actions com testes e migrations automáticas e deploy no Google Cloud Run." },
+                    { lead: "Método LG", text: "plataforma de cursos para concursos policiais. API em NestJS com Prisma e PostgreSQL (cursos, banco de questões, provas, desempenho, pedidos e permissões por perfil; sessão em cookie HttpOnly, Argon2, login Google, rate limiting e upload via URLs pré-assinadas S3). Front-end em monorepo com 3 apps React (TanStack Router e Query) e cliente tipado gerado do contrato OpenAPI. Testes unitários e e2e com Vitest." },
                 ],
             },
             {
                 company: "Datavence",
-                role: "Engenheira de Software & Designer UX/UI",
+                role: "Desenvolvedora & Designer de Produto",
                 period: "2022 – 2026",
                 bullets: [
-                    "Idealizei e desenvolvi soluções tecnológicas estratégicas para o setor político, incluindo sistemas de governança e gerenciamento partidário.",
-                    "Liderei a engenharia de requisitos e o design de UX/UI de dashboards complexos e mapas de calor, simplificando a visualização de dados densos e fluxos complexos para os usuários finais.",
-                    "Atuei como ponte direta entre as equipes de produto e desenvolvimento, entregando protótipos e especificações técnicas de alta fidelidade para garantir que o código em produção refletisse a arquitetura e a experiência projetadas.",
+                    "Desenvolvi sistemas web de ponta a ponta (PHP, JavaScript, PostgreSQL) para os setores de compliance e eleitoral e, na sequência, assumi o foco em produto e UX/UI: engenharia de requisitos, design de dashboards complexos e a ponte entre as equipes de produto e desenvolvimento.",
                 ],
             },
             {
@@ -116,79 +117,62 @@ const content: Record<Language, CompactContent> = {
                 role: "Designer UX/UI",
                 period: "2025 – 2026",
                 bullets: [
-                    "Liderei o design de UX/UI para um sistema complexo de gestão hospitalar voltado ao setor público, com foco em eficiência operacional e cuidado ao paciente.",
-                    "Redesenhei fluxos médicos e clínicos críticos, transformando processos burocráticos em interfaces intuitivas e acessíveis para profissionais de saúde sob alta pressão.",
-                    "Utilizei fundamentos de engenharia de software para assegurar a viabilidade técnica, a consistência arquitetural e a escalabilidade das soluções propostas.",
+                    "Liderei o design de UX/UI de um sistema de gestão hospitalar para o setor público, redesenhando fluxos clínicos críticos em interfaces intuitivas e acessíveis para profissionais de saúde.",
                 ],
             },
         ],
         projects: [
             {
-                name: "N-Edit (Inova / IMD)",
-                description:
-                    "Nova versão do editor de projetos, roteiros e mensagens para painéis eletrônicos de ônibus, com modos de desenho e simulação, importação/exportação (XML e XLSX) e integração com o N-Frota. Stack: React, Material UI, Turborepo.",
-            },
-            {
-                name: "Tô Aqui Web",
-                description:
-                    "Marketplace que conecta clientes a prestadores de serviços da sua região, idealizado e construído de ponta a ponta — da concepção do produto à infraestrutura em nuvem. Stack: React Native, NestJS, Prisma, PostgreSQL, Docker, Google Cloud Run.",
-            },
-            {
-                name: "Sistema de Gestão Massas São José",
-                description:
-                    "Desenvolvimento integral de um PWA full-stack para gestão de negócios do segmento artesanal, automatizando o gerenciamento de pedidos, clientes e logística operacional. Stack: React, Node.js, PostgreSQL.",
-            },
-            {
                 name: "TourAi",
                 description:
-                    "Plataforma inteligente que utiliza IA generativa para arquitetar roteiros de viagem automatizados e hiper-personalizados. Stack: React, Next.js, Spring Boot, PostgreSQL.",
+                    "Plataforma que usa IA generativa para criar roteiros de viagem personalizados. Stack: React, Next.js, Spring Boot, PostgreSQL.",
             },
             {
-                name: "SAPSSense - Apoio à Decisão Clínica em UTI (IA/ML)",
+                name: "SAPSSense",
                 description:
-                    "Sistema de apoio à decisão médica que integra Inteligência Artificial ao modelo SAPS III para predição de mortalidade em UTIs. Stack: Python, Flask, CSS, Machine Learning.",
+                    "Sistema de apoio à decisão clínica em UTI que integra machine learning ao modelo SAPS III para predição de mortalidade. Stack: Python, Flask.",
             },
             {
                 name: "CookUP",
                 description:
-                    "Aplicativo culinário voltado ao compartilhamento de receitas, unindo mecânicas de redes sociais com gamificação. Stack: Flutter, Dart, Firebase, UI/UX Design.",
+                    "App de compartilhamento de receitas com mecânicas de rede social e gamificação. Stack: Flutter, Dart, Firebase.",
             },
         ],
         education: [
             {
-                institution: "Universidade Federal do Rio Grande do Norte (UFRN) | Natal, Brasil",
+                institution: "Universidade Federal do Rio Grande do Norte (UFRN) | Natal, RN",
                 degrees: [
-                    "Graduação em Engenharia de Software (2º Ciclo) | 70% concluído · Previsão: 2027",
+                    "Engenharia de Software (2º ciclo) | 70% concluído · Previsão: 2027",
                     "Bacharelado em Tecnologia da Informação | Concluído: 2022 – 2025",
                 ],
             },
             {
-                institution: "Instituto Federal do Rio Grande do Norte (IFRN) | Caicó, Brasil",
-                degrees: ["Ensino Médio Técnico em Informática (Integrado) | Concluído: 2017 – 2021"],
+                institution: "Instituto Federal do Rio Grande do Norte (IFRN) | Caicó, RN",
+                degrees: ["Técnico em Informática Integrado ao Ensino Médio | Concluído: 2017 – 2021"],
             },
         ],
-        fileName: "Ana_Carolina_Compacto.pdf",
+        fileName: "Ana_Carolina_Curriculo_Desenvolvedora_Full_Stack.pdf",
     },
     en: {
-        role: "Software Developer | Full-stack & UX/UI Designer",
+        role: "Full Stack Developer | React · React Native · Node.js (NestJS) · TypeScript",
         location: "Natal, RN, Brazil",
         labels: {
             summary: "Professional Summary",
-            skills: "Technical and Soft Skills",
+            skills: "Technical Skills",
             experience: "Professional Experience",
-            projects: "Key Projects",
+            projects: "Academic and Personal Projects",
             education: "Education",
         },
         summary:
-            "Software Developer with a solid foundation in full-stack engineering and a strong strategic edge in UX/UI Design. Graduated in Information Technology and currently studying Software Engineering, I combine strong programming skills (React, React Native, Node.js, NestJS, TypeScript, Java) with the ability to design intuitive, accessible and user-centered interfaces. I currently work at the Instituto Metrópole Digital (IMD/UFRN) modernizing Inova Sistemas Eletrônicos' systems and, as a freelancer, build a complete services marketplace — from the mobile app to the API. Experienced in information architecture for complex systems in the public, healthcare and governance sectors, testing, CI/CD pipelines and agile methodologies.",
+            "Full Stack Developer building software since 2022, with a strong product and UX/UI background from 4 years working between design and engineering. I work at the Instituto Metrópole Digital (IMD/UFRN) modernizing Inova Sistemas Eletrônicos' systems, and I own three products for real clients end to end, including a mobile marketplace in production and an ordering system that has processed 2,300+ orders. I work with React, React Native, Node.js, NestJS, TypeScript and PostgreSQL, with automated testing, CI/CD, Docker and cloud deployment. My edge is turning business needs into complete products: from requirements and prototypes to production code.",
         skills: [
-            { label: "Front-end & Mobile", value: "React, Next.js, React Native (Expo), TypeScript, JavaScript, Material UI, Tailwind CSS." },
-            { label: "Back-end & Quality", value: "Node.js, NestJS, Prisma, Java, Spring Boot, Python, Testing (JUnit), Git, Monorepo (Turborepo)." },
-            { label: "Infrastructure & DevOps", value: "Docker, CI/CD (GitHub Actions), Google Cloud Run, Cloudflare (Workers, R2)." },
-            { label: "Design & Product", value: "Figma, FigJam, High-Fidelity Prototyping, UI/UX, Requirements Engineering, Technical Handoff, Agile Methodologies (Scrum/Kanban)." },
+            { label: "Front-end & Mobile", value: "React, React Native (Expo), Next.js, TypeScript, JavaScript, TanStack Router/Query, Material UI, Tailwind CSS, PWA." },
+            { label: "Back-end", value: "Node.js, NestJS, Prisma, REST APIs, OpenAPI, Java, Spring Boot, PHP, Python." },
+            { label: "Quality", value: "Unit and e2e testing (Vitest, JUnit), code review, ADRs, Git." },
+            { label: "Infrastructure & DevOps", value: "Docker, CI/CD (GitHub Actions), Google Cloud Run, Cloudflare (Workers, R2), S3 storage, Monorepo (Turborepo, Bun workspaces)." },
             { label: "Databases", value: "PostgreSQL, MySQL, MongoDB, Firebase." },
-            { label: "Soft Skills", value: "Cross-functional Communication, Proactivity and Initiative, Autonomy and Ownership, Organization, Analytical Thinking and User Experience Focus." },
-            { label: "Languages", value: "Portuguese (Native), English (Intermediate), Spanish (Basic)." },
+            { label: "Product & Design", value: "Figma, UX/UI, high-fidelity prototyping, design systems, requirements engineering, Scrum, Kanban." },
+            { label: "Languages", value: "Portuguese (native), English (intermediate), Spanish (basic)." },
         ],
         experience: [
             {
@@ -196,29 +180,27 @@ const content: Record<Language, CompactContent> = {
                 role: "Full Stack Developer",
                 period: "2026 – Present",
                 bullets: [
-                    "I work on building the new version of N-Edit, Inova's route and message editor for electronic bus destination signs, porting the legacy system into a monorepo that unifies the company's application ecosystem.",
-                    "I develop with React, Material UI and Turborepo, reusing shared components, unified login (OAuth) and per-environment CI/CD pipelines.",
+                    "I work on the new version of N-Edit, Inova's route and message editor for electronic bus signs, migrating the legacy system into a monorepo that unifies the company's application ecosystem.",
+                    "I develop with React, TypeScript, Material UI and Turborepo, reusing shared components, unified login (OAuth) and per-environment CI/CD pipelines.",
                     "I contribute to the team's technical documentation through ADRs, standardized issues and a code review workflow.",
                 ],
             },
             {
-                company: "Tô Aqui Web",
-                role: "Full Stack Developer (Freelance)",
+                company: "Freelance Full Stack Developer",
+                role: "End-to-end ownership: product, design, development, infrastructure and maintenance",
                 period: "2026 – Present",
                 bullets: [
-                    "Led a local services marketplace end to end: shaping the idea and business model, requirements, a sprint-based roadmap, prototyping and screen design.",
-                    "Built the React Native (Expo) mobile app, the NestJS API with Prisma and PostgreSQL — JWT authentication, Mercado Pago payments with idempotent webhooks and provider verification (KYC) with Cloudflare R2 — and the React admin panel.",
-                    "Set up the infrastructure and CI/CD: multi-stage Docker image, GitHub Actions with automated tests and migrations, and deployment to Google Cloud Run (Artifact Registry, Secret Manager, Postgres on Neon), plus the admin panel on Cloudflare Workers.",
+                    { lead: "Massas São José", text: "mobile-first order, customer and delivery management PWA for an artisanal pasta business. Published and maintained by me, it has processed 2,300+ orders. Stack: React, Node.js, PostgreSQL." },
+                    { lead: "Tô Aqui Web", text: "local services marketplace live in production. I built the React Native (Expo) mobile app, the NestJS API with Prisma and PostgreSQL (JWT authentication, Mercado Pago payments with idempotent webhooks, provider verification with Cloudflare R2) and the React admin panel. Infrastructure with a multi-stage Docker image, GitHub Actions CI/CD with automated tests and migrations, and deployment to Google Cloud Run." },
+                    { lead: "Método LG", text: "course platform for police entrance exams. NestJS API with Prisma and PostgreSQL (courses, question bank, exams, performance, orders and role-based permissions; HttpOnly cookie sessions, Argon2, Google sign-in, rate limiting and S3 presigned uploads). Front-end monorepo with 3 React apps (TanStack Router and Query) and a typed client generated from the OpenAPI contract. Unit and e2e tests with Vitest." },
                 ],
             },
             {
                 company: "Datavence",
-                role: "Software Engineer & UX/UI Designer",
+                role: "Developer & Product Designer",
                 period: "2022 – 2026",
                 bullets: [
-                    "Conceived and developed strategic technology solutions for the political sector, including governance and party management systems.",
-                    "Led requirements engineering and UX/UI design for complex dashboards and heat maps, simplifying the visualization of dense data and complex flows for end users.",
-                    "Acted as a direct bridge between product and development teams, delivering high-fidelity prototypes and technical specifications so that production code reflected the designed architecture and experience.",
+                    "Built end-to-end web systems (PHP, JavaScript, PostgreSQL) for the compliance and electoral sectors, then moved to a product and UX/UI focus: requirements engineering, complex dashboard design and bridging product and development teams.",
                 ],
             },
             {
@@ -226,49 +208,32 @@ const content: Record<Language, CompactContent> = {
                 role: "UX/UI Designer",
                 period: "2025 – 2026",
                 bullets: [
-                    "Led UX/UI design for a complex public-sector hospital management system, focused on operational efficiency and patient care.",
-                    "Redesigned critical medical and clinical workflows, turning bureaucratic processes into intuitive and accessible interfaces for healthcare professionals under high pressure.",
-                    "Applied software engineering fundamentals to ensure the technical feasibility, architectural consistency and scalability of the proposed solutions.",
+                    "Led UX/UI design for a public-sector hospital management system, redesigning critical clinical workflows into intuitive and accessible interfaces for healthcare professionals.",
                 ],
             },
         ],
         projects: [
             {
-                name: "N-Edit (Inova / IMD)",
-                description:
-                    "New version of the project, route and message editor for electronic bus destination signs, with drawing and simulation modes, XML/XLSX import and export, and N-Frota integration. Stack: React, Material UI, Turborepo.",
-            },
-            {
-                name: "Tô Aqui Web",
-                description:
-                    "Marketplace connecting customers with local service providers, conceived and built end to end — from product discovery to cloud infrastructure. Stack: React Native, NestJS, Prisma, PostgreSQL, Docker, Google Cloud Run.",
-            },
-            {
-                name: "Massas São José Management System",
-                description:
-                    "End-to-end development of a full-stack PWA for an artisanal food business, automating order, customer and operational logistics management. Stack: React, Node.js, PostgreSQL.",
-            },
-            {
                 name: "TourAi",
                 description:
-                    "Smart platform using generative AI to create automated, hyper-personalized travel itineraries. Stack: React, Next.js, Spring Boot, PostgreSQL.",
+                    "Platform that uses generative AI to create personalized travel itineraries. Stack: React, Next.js, Spring Boot, PostgreSQL.",
             },
             {
-                name: "SAPSSense - ICU Clinical Decision Support (AI/ML)",
+                name: "SAPSSense",
                 description:
-                    "Medical decision support system integrating Artificial Intelligence with the SAPS III model to predict ICU mortality. Stack: Python, Flask, CSS, Machine Learning.",
+                    "ICU clinical decision support system integrating machine learning with the SAPS III model to predict mortality. Stack: Python, Flask.",
             },
             {
                 name: "CookUP",
                 description:
-                    "Cooking app for sharing recipes, combining social network mechanics with gamification. Stack: Flutter, Dart, Firebase, UI/UX Design.",
+                    "Recipe sharing app with social network and gamification mechanics. Stack: Flutter, Dart, Firebase.",
             },
         ],
         education: [
             {
                 institution: "Federal University of Rio Grande do Norte (UFRN) | Natal, Brazil",
                 degrees: [
-                    "Software Engineering (2nd Cycle) | 70% completed · Expected: 2027",
+                    "Software Engineering (2nd cycle) | 70% completed · Expected: 2027",
                     "Bachelor's in Information Technology | Completed: 2022 – 2025",
                 ],
             },
@@ -277,7 +242,7 @@ const content: Record<Language, CompactContent> = {
                 degrees: ["Technical High School in Computer Science (Integrated) | Completed: 2017 – 2021"],
             },
         ],
-        fileName: "Ana_Carolina_Compact.pdf",
+        fileName: "Ana_Carolina_Resume_Full_Stack_Developer.pdf",
     },
 };
 
@@ -414,9 +379,6 @@ export const generateCompactPDF = (lang: Language) => {
     w.section(c.labels.summary);
     w.rich([{ text: c.summary }], MARGIN_X, CONTENT_W);
 
-    w.section(c.labels.skills);
-    c.skills.forEach((s) => w.bullet([{ text: `${s.label}: `, bold: true }, { text: s.value }]));
-
     w.section(c.labels.experience);
     c.experience.forEach((exp) => {
         w.ensure(LINE_H * 3);
@@ -431,9 +393,14 @@ export const generateCompactPDF = (lang: Language) => {
             CONTENT_W
         );
         w.y += 1.5;
-        exp.bullets.forEach((b) => w.bullet([{ text: b }]));
+        exp.bullets.forEach((b) =>
+            w.bullet(typeof b === "string" ? [{ text: b }] : [{ text: `${b.lead}: `, bold: true }, { text: b.text }])
+        );
         w.y += 2.5;
     });
+
+    w.section(c.labels.skills);
+    c.skills.forEach((s) => w.bullet([{ text: `${s.label}: `, bold: true }, { text: s.value }]));
 
     w.section(c.labels.projects);
     c.projects.forEach((p) => {

@@ -11,15 +11,15 @@ export const pt: Translations = {
         downloadFull: "Versão completa",
     },
     hero: {
-        title: "Design Estratégico. Arquitetura Escalável.",
+        title: "Do requisito ao código em produção.",
         subtitle:
-            "UX/UI Designer & Desenvolvedora Full Stack — Unindo design estratégico e engenharia robusta para entregar produtos de alto impacto que impulsionam resultados de negócio.",
+            "Desenvolvedora Full Stack (React, React Native, NestJS e TypeScript) com forte bagagem em produto e UX/UI. Construo produtos completos, do protótipo à nuvem.",
         cta: "Ver Projetos",
     },
     about: {
         title: "Minha Trajetória",
         intro:
-            "Uma jornada de constante evolução, transformando problemas complexos em soluções digitais intuitivas e escaláveis ao longo de mais de 4 anos de experiência.",
+            "Desenvolvo software desde 2022. No caminho, passei anos atuando entre design e engenharia, e é essa visão de produto que hoje aplico aos sistemas que construo e mantenho em produção.",
         timeline: [
             {
                 year: "2017 - 2021",
@@ -39,16 +39,16 @@ export const pt: Translations = {
             },
             {
                 year: "2022 - 2026",
-                title: "UX/UI Designer & Desenvolvedora",
+                title: "Desenvolvedora & Designer de Produto",
                 institution: "Datavence",
                 description:
-                    "Idealizo e construo tecnologias estratégicas para o setor político, fortalecendo a governança e a transparência através da tecnologia.",
+                    "Comecei como desenvolvedora de sistemas web para os setores de compliance e eleitoral e, depois, passei a atuar com foco em produto e UX/UI. Daqui vem a visão de produto que uso nos projetos de hoje.",
                 type: "work",
                 highlights: [
-                    "Arquitetura e design de sistemas escaláveis para gestão de entidades e captação eficiente de recursos.",
-                    "Desenvolvimento de dashboards analíticos complexos para tomada de decisão baseada em dados.",
+                    "Desenvolvimento de sistemas web de ponta a ponta, da modelagem do banco ao front-end (PHP, JavaScript, PostgreSQL).",
+                    "Engenharia de requisitos e design de dashboards analíticos complexos, fazendo a ponte entre produto e desenvolvimento.",
                 ],
-                impact: "Modernização da Estrutura Partidária Nacional",
+                impact: "Base em engenharia e visão de produto",
             },
             {
                 year: "2025 - 2026",
@@ -62,6 +62,33 @@ export const pt: Translations = {
                     "Criação de interfaces inclusivas e cognitivamente amigáveis para profissionais de saúde em ambientes de alta pressão.",
                 ],
                 impact: "Eficiência e Humanização na Saúde Pública",
+            },
+            {
+                year: "2026 - Atual",
+                title: "Desenvolvedora Full Stack Freelance",
+                institution: "Tô Aqui Web · Massas São José · Método LG",
+                description:
+                    "Sou responsável de ponta a ponta (produto, design, desenvolvimento, infraestrutura e manutenção) por três produtos para clientes reais.",
+                type: "work",
+                highlights: [
+                    "Massas São José: PWA de pedidos mobile-first, com mais de 2.300 pedidos processados.",
+                    "Tô Aqui Web: marketplace publicado em produção, com app em React Native, API em NestJS, pagamentos e deploy no Google Cloud Run.",
+                    "Método LG: plataforma de cursos para concursos policiais, com API em NestJS, três apps React e testes unitários e e2e.",
+                ],
+                impact: "Produtos completos, do requisito à produção",
+            },
+            {
+                year: "2026 - Atual",
+                title: "Desenvolvedora Full Stack",
+                institution: "IMD/UFRN · Inova Sistemas Eletrônicos",
+                description:
+                    "Atuo na nova versão do N-Edit, editor de roteiros para painéis eletrônicos de ônibus, migrando o sistema legado para um monorepo que unifica o ecossistema da Inova.",
+                type: "work",
+                highlights: [
+                    "React, Material UI e Turborepo, com componentes compartilhados, login unificado (OAuth) e CI/CD por ambiente.",
+                    "Documentação técnica com ADRs, issues padronizadas e fluxo de revisão de código.",
+                ],
+                impact: "Modernização de sistema legado",
             },
             {
                 year: "2026 - Atual",
@@ -90,6 +117,7 @@ export const pt: Translations = {
                         { name: "JavaScript", explanation: "É a linguagem que dá vida aos sites — botões que respondem, animações, formulários inteligentes." },
                         { name: "TypeScript", explanation: "Versão mais segura do JavaScript: ajuda a evitar erros antes do site ir para o ar, deixando tudo mais confiável." },
                         { name: "React", explanation: "Ferramenta para construir interfaces modernas e interativas — quase todos os sites que você usa hoje são feitos com ela." },
+                        { name: "React Native", explanation: "Permite criar aplicativos para Android e iPhone usando React, com um único código para as duas plataformas." },
                         { name: "Next.js", explanation: "Versão turbinada do React: deixa sites mais rápidos e ajuda a aparecer melhor no Google." },
                         { name: "Tailwind CSS", explanation: "Forma rápida e elegante de deixar sites bonitos, sem precisar escrever montanhas de código de estilo." },
                     ],
@@ -113,10 +141,13 @@ export const pt: Translations = {
                         { name: "NestJS", explanation: "Estrutura organizada para criar a parte 'invisível' dos sistemas (servidores), garantindo que tudo funcione bem por trás." },
                         { name: "Node.js", explanation: "Permite usar JavaScript no servidor, ou seja, no 'cérebro' que processa as informações do site." },
                         { name: "Spring Cloud", explanation: "Conjunto de ferramentas em Java para construir sistemas grandes divididos em pequenas partes que conversam entre si." },
+                        { name: "Prisma", explanation: "Ferramenta que conecta o servidor ao banco de dados de forma segura e organizada, controlando cada mudança na estrutura dos dados." },
                         { name: "PostgreSQL", explanation: "Banco de dados poderoso e confiável, usado quando os dados precisam ser bem estruturados (ex: cadastros, transações)." },
                         { name: "MongoDB", explanation: "Banco de dados flexível, ideal para guardar informações que mudam de formato com frequência." },
                         { name: "API REST", explanation: "É a 'ponte' que permite que diferentes sistemas troquem informações entre si — como um garçom levando pedidos." },
                         { name: "Docker", explanation: "Empacota o sistema para que ele rode igual em qualquer lugar — do meu computador até a nuvem." },
+                        { name: "CI/CD", explanation: "Esteira automática que testa e publica o sistema a cada mudança, sem processos manuais." },
+                        { name: "Testes automatizados", explanation: "Códigos que verificam se o sistema continua funcionando a cada alteração, evitando que erros cheguem ao usuário." },
                     ],
                 },
                 {
@@ -192,7 +223,7 @@ export const pt: Translations = {
             {
                 title: "Tô Aqui Web - Marketplace de Serviços Locais",
                 description:
-                    "Marketplace de serviços locais que idealizei e construí de ponta a ponta — da estruturação da ideia e do design ao app mobile, API, painel administrativo e infraestrutura em nuvem.",
+                    "Marketplace de serviços locais, publicado em produção, que idealizei e construí de ponta a ponta — da estruturação da ideia e do design ao app mobile, API, painel administrativo e infraestrutura em nuvem.",
                 tags: ["React Native", "NestJS", "PostgreSQL", "Docker", "Google Cloud"],
                 imgs: ["assets/img/toaqui.png"],
                 hasDemo: false,
@@ -209,6 +240,46 @@ export const pt: Translations = {
                     "Pipeline de CI/CD que testa, aplica migrations e publica a API automaticamente a cada push",
                     "Pagamentos resilientes, com uma estratégia de tolerância a falhas no gateway baseada em retry, idempotência e alertas por log estruturado",
                     "Modelo de monetização por créditos e leads, com preços configuráveis pelo administrador",
+                ],
+                artifacts: [],
+            },
+            {
+                title: "Massas São José - Sistema de Pedidos",
+                description:
+                    "PWA de gestão de pedidos, clientes e logística para um negócio de massas artesanais, publicado e mantido por mim. Já processou mais de 2.300 pedidos.",
+                tags: ["React", "PWA", "Node.js", "PostgreSQL"],
+                imgs: ["assets/img/massas/massas.jpg"],
+                hasDemo: false,
+                hasCode: false,
+                hasFigma: false,
+                problem:
+                    "Com a demanda crescendo, o negócio precisava de uma forma organizada e rápida de registrar pedidos, controlar a produção e as entregas e manter o histórico de clientes, tudo isso direto do celular, no ritmo do dia a dia.",
+                solution:
+                    "Projetei e desenvolvi um PWA full stack pensado primeiro para o celular, onde os pedidos realmente acontecem: fluxos curtos, botões grandes e poucas etapas para registrar e acompanhar cada pedido. O sistema centraliza pedidos, clientes e logística de entrega, com API em Node.js e banco PostgreSQL. Cuido também da publicação e da manutenção contínua.",
+                results: [
+                    "Mais de 2.300 pedidos processados pelo sistema",
+                    "Rotas de venda, produção, caixa e dashboard financeiro com exportação em PDF, tudo no mesmo app",
+                    "Experiência mobile-first: o dia a dia do negócio acontece pelo celular, sem precisar de computador",
+                ],
+                artifacts: [],
+            },
+            {
+                title: "Método LG - Plataforma de Cursos",
+                description:
+                    "Plataforma de cursos preparatórios para concursos policiais, com área do aluno, landing page com carrinho e painel administrativo, sob minha responsabilidade de ponta a ponta.",
+                tags: ["React", "NestJS", "Prisma", "PostgreSQL", "Vitest"],
+                imgs: ["assets/img/metodolg/inicio.jpg", "assets/img/metodolg/prova.jpg"],
+                hasDemo: false,
+                hasCode: false,
+                hasFigma: false,
+                problem:
+                    "O curso precisava de uma plataforma própria para vender e entregar o conteúdo, acompanhar o desempenho dos alunos e liberar os módulos de forma progressiva, sem depender de ferramentas genéricas que não atendiam o método de ensino.",
+                solution:
+                    "Desenvolvi a API em NestJS com Prisma e PostgreSQL, organizada em módulos de domínio: cursos e conteúdo, banco de questões, provas por módulo com nota mínima, desempenho do aluno, pedidos, avisos e permissões por perfil. A autenticação usa sessão em cookie HttpOnly, senhas com Argon2, login Google e limite de requisições, e o upload de mídia usa URLs pré-assinadas S3. O front-end é um monorepo com três apps React (aluno, landing e admin) usando TanStack Router e Query, com cliente tipado gerado a partir do contrato OpenAPI da API.",
+                results: [
+                    "Trilha de aprendizado com liberação progressiva: o aluno avança de módulo ao ser aprovado na prova",
+                    "Contrato único entre front e back: o cliente da API é gerado a partir do OpenAPI, evitando divergências",
+                    "Qualidade garantida por testes unitários e e2e (Vitest) contra um banco de testes isolado",
                 ],
                 artifacts: [],
             },

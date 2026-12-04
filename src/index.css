@@ -207,3 +207,42 @@
     scrollbar-width: none;
     /* Firefox */
 }
+
+/* Gatinho sentado na foto: rabo balançando e orelhas que se mexem de vez em quando */
+.perched-cat .cat-tail-base {
+    animation: cat-tail-base 2.6s ease-in-out infinite alternate;
+}
+
+.perched-cat .cat-tail-tip {
+    animation: cat-tail-tip 2.6s ease-in-out -0.9s infinite alternate;
+}
+
+.perched-cat .cat-ear-left {
+    animation: cat-ear 7s ease-in-out infinite;
+}
+
+.perched-cat .cat-ear-right {
+    animation: cat-ear 7s ease-in-out 3.4s infinite;
+}
+
+@keyframes cat-tail-base {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(14deg); }
+}
+
+@keyframes cat-tail-tip {
+    from { transform: rotate(-22deg); }
+    to { transform: rotate(26deg); }
+}
+
+@keyframes cat-ear {
+    0%, 90%, 100% { transform: rotate(0deg); }
+    93% { transform: rotate(-12deg); }
+    96% { transform: rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .perched-cat * {
+        animation: none !important;
+    }
+}

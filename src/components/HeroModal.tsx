@@ -10,12 +10,12 @@ interface HeroModalProps {
 const introTexts = {
     pt: {
         greeting: "Olá! Sou Ana Carolina.",
-        bio: "Sou entusiasta da tecnologia como forma de transformação social e atuo como designer UX/UI e desenvolvedora web. Atualmente, contribuo na Datavence e na 1Gov na criação de soluções digitais que geram impacto concreto na política pública e na saúde no Brasil. Acredito na tecnologia orientada por pessoas, valores e propósito.",
+        bio: "Sou desenvolvedora full stack e acredito na tecnologia como forma de transformação social. Hoje atuo no IMD/UFRN modernizando sistemas da Inova e sou responsável, de ponta a ponta, por produtos em produção para clientes reais. Trago comigo anos de experiência em produto e UX/UI, que me ajudam a construir software que as pessoas realmente conseguem usar.",
         cta: "Vamos criar algo significativo juntos?",
     },
     en: {
         greeting: "Hello! I'm Ana Carolina.",
-        bio: "I am an enthusiast of technology as a means for social transformation, working as a UX/UI designer and web developer. Currently, I contribute at Datavence and 1Gov by creating digital solutions that generate tangible impact in public policy and public health in Brazil. I believe in technology guided by people, values, and purpose.",
+        bio: "I am a full stack developer who believes in technology as a means for social transformation. I currently work at IMD/UFRN modernizing Inova's systems, and I own production products for real clients end to end. I bring years of product and UX/UI experience, which helps me build software people can actually use.",
         cta: "Let’s create something meaningful together?",
     },
 

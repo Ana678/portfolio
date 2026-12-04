@@ -108,11 +108,19 @@ const PortfolioSection = () => {
                                     >
                                         <div className="relative overflow-hidden rounded-2xl bg-background shadow-md transition-all duration-500 group-hover:shadow-lg h-full">
                                             <div className="h-48 md:h-56 w-full relative overflow-hidden">
-                                                <img
-                                                    src={project.imgs[0]}
-                                                    alt={project.title}
-                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                                />
+                                                {project.imgs.length > 0 ? (
+                                                    <img
+                                                        src={project.imgs[0]}
+                                                        alt={project.title}
+                                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                                    />
+                                                ) : (
+                                                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/25 via-secondary/20 to-muted transition-transform duration-500 group-hover:scale-110">
+                                                        <span className="font-serif text-2xl md:text-3xl text-foreground/80 px-6 text-center">
+                                                            {project.title.split(" - ")[0]}
+                                                        </span>
+                                                    </div>
+                                                )}
                                                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-all duration-500" />
                                                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
                                                     <div className="glass-card px-6 py-3 rounded-full flex items-center gap-2">

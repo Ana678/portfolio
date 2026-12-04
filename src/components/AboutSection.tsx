@@ -2,10 +2,12 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import PerchedCat from "./PerchedCat";
 import { GraduationCap, Loader2, Briefcase, TrendingUp, CheckCircle2 } from "lucide-react";
 
 const AboutSection = () => {
     const { t } = useLanguage();
+    const firstWorkIndex = t.about.timeline.findIndex((item) => item.type === "work");
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -34,6 +36,9 @@ const AboutSection = () => {
                     {t.about.timeline.map((item, index) => {
                         const timelineItem = item as any;
                         const hasHighlights = timelineItem.highlights && timelineItem.highlights.length > 0;
+                        // Curso em andamento (Engenharia de Software): mostra o progresso.
+                        const isInProgress = item.type === "education" && /Atual|Present/.test(item.year);
+                        const hasCat = index === firstWorkIndex;
 
                         return (
                             <motion.div
@@ -49,9 +54,13 @@ const AboutSection = () => {
 
                                 {/* Content card */}
                                 <div
-                                    className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] glass-card rounded-2xl p-6 ${index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"
+                                    className={`relative ml-12 md:ml-0 md:w-[calc(50%-2rem)] glass-card rounded-2xl p-6 ${index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"
                                         } ${timelineItem.type === "work" ? "bg-secondary/5 border border-secondary" : ""}`}
                                 >
+                                    {/* Gatinho sentado em cima do primeiro card de experiência */}
+                                    {hasCat && (
+                                        <PerchedCat className="absolute z-20 right-8 w-[72px] md:w-20 -top-[43px] md:-top-[48px]" />
+                                    )}
                                     <div className="flex items-center gap-3 mb-3">
                                         <div className={`w-10 h-10 rounded-full flex items-center justify-center ${timelineItem.type === 'work' ? 'bg-secondary/10' : 'bg-primary/10'
                                             }`}>
@@ -66,7 +75,7 @@ const AboutSection = () => {
                                     <h3 className="font-serif text-xl font-medium mb-1 text-foreground flex items-center gap-2">
                                         {item.title}
                                         {/* Progress indicator for Software Engineering */}
-                                        {index === 4 && (
+                                        {isInProgress && (
                                             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs font-medium">
                                                 <Loader2 className="w-3 h-3 animate-spin" />
                                                 70%
@@ -117,7 +126,7 @@ const AboutSection = () => {
                                     )}
 
                                     {/* Progress bar for Software Engineering */}
-                                    {index === 4 && (
+                                    {isInProgress && (
                                         <div className="mt-3">
                                             <div className="h-2 bg-muted rounded-full overflow-hidden">
                                                 <motion.div
