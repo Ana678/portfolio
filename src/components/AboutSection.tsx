@@ -7,7 +7,8 @@ import { GraduationCap, Loader2, Briefcase, TrendingUp, CheckCircle2 } from "luc
 
 const AboutSection = () => {
     const { t } = useLanguage();
-    const firstWorkIndex = t.about.timeline.findIndex((item) => item.type === "work");
+    // O gatinho fica na experiência atual (a última de trabalho na linha do tempo: IMD).
+    const currentWorkIndex = t.about.timeline.map((item) => item.type).lastIndexOf("work");
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -38,7 +39,7 @@ const AboutSection = () => {
                         const hasHighlights = timelineItem.highlights && timelineItem.highlights.length > 0;
                         // Curso em andamento (Engenharia de Software): mostra o progresso.
                         const isInProgress = item.type === "education" && /Atual|Present/.test(item.year);
-                        const hasCat = index === firstWorkIndex;
+                        const hasCat = index === currentWorkIndex;
 
                         return (
                             <motion.div
@@ -57,7 +58,7 @@ const AboutSection = () => {
                                     className={`relative ml-12 md:ml-0 md:w-[calc(50%-2rem)] glass-card rounded-2xl p-6 ${index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"
                                         } ${timelineItem.type === "work" ? "bg-secondary/5 border border-secondary" : ""}`}
                                 >
-                                    {/* Gatinho sentado em cima do primeiro card de experiência */}
+                                    {/* Gatinho sentado em cima do card da experiência atual */}
                                     {hasCat && (
                                         <PerchedCat className="absolute z-20 right-8 w-[72px] md:w-20 -top-[43px] md:-top-[48px]" />
                                     )}
