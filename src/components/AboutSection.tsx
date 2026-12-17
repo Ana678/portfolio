@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { GraduationCap, Briefcase, TrendingUp, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Briefcase, TrendingUp, CheckCircle2, ChevronDown } from "lucide-react";
 import type { Translations } from "@/i18n/types";
 
 type TimelineItem = Translations["about"]["timeline"][number];
@@ -25,6 +26,92 @@ const GroupHeading = ({ icon: Icon, label, tone }: { icon: typeof Briefcase; lab
     </motion.div>
 );
 
+const WorkCard = ({ item, current }: { item: TimelineItem; current: boolean }) => {
+    const { t } = useLanguage();
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="relative glass-card rounded-2xl p-6 md:p-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10">
+            <div>
+                <div className="flex flex-wrap items-center gap-2">
+                    {current ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60 motion-safe:animate-ping" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
+                            </span>
+                            {item.year}
+                        </span>
+                    ) : (
+                        <span className="text-sm font-medium text-primary">{item.year}</span>
+                    )}
+                </div>
+                <h4 className="font-serif text-xl font-medium mt-2 mb-1 text-foreground leading-snug">{item.title}</h4>
+                <p className="text-sm text-secondary font-medium">{item.institution}</p>
+
+                {item.stack && item.stack.length > 0 && (
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
+                        {item.stack.map((tech) => (
+                            <li
+                                key={tech}
+                                className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground"
+                            >
+                                {tech}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+
+            <div className="mt-5 lg:mt-0">
+                {item.impact && (
+                    <p className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
+                        <TrendingUp className="w-4 h-4 flex-shrink-0" />
+                        {item.impact}
+                    </p>
+                )}
+
+                <div className={`${open ? "block" : "hidden"} md:block`}>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+
+                    {item.highlights && item.highlights.length > 0 && (
+                        <ul className="mt-4 space-y-2">
+                            {item.highlights.map((highlight) => {
+                                // "Projeto: detalhe" → nome do projeto em negrito
+                                const match = highlight.match(/^([^:]{2,30}):\s(.+)$/);
+                                return (
+                                    <li key={highlight} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                        <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                                        <span>
+                                            {match ? (
+                                                <>
+                                                    <strong className="font-semibold text-foreground">{match[1]}</strong>: {match[2]}
+                                                </>
+                                            ) : (
+                                                highlight
+                                            )}
+                                        </span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    )}
+                </div>
+
+                <button
+                    type="button"
+                    onClick={() => setOpen(!open)}
+                    aria-expanded={open}
+                    className="md:hidden mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary"
+                >
+                    {open ? t.about.hideDetails : t.about.showDetails}
+                    <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
+                </button>
+            </div>
+        </div>
+    );
+};
+
 const AboutSection = () => {
     const { t } = useLanguage();
     const { timeline } = t.about;
@@ -33,14 +120,14 @@ const AboutSection = () => {
     const education = timeline.filter((item) => item.type === "education").reverse();
 
     return (
-        <section id="about" className="py-24 md:py-32 relative">
+        <section id="about" className="py-16 md:py-32 relative">
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8 }}
-                    className="text-center mb-16"
+                    className="text-center mb-10 md:mb-16"
                 >
                     <h2 className="text-3xl md:text-5xl font-serif font-medium mb-4 text-foreground">
                         {t.about.title}
@@ -63,82 +150,18 @@ const AboutSection = () => {
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true, margin: "-60px" }}
                                     transition={{ duration: 0.6, delay: index * 0.05 }}
-                                    className="relative pl-10 mb-10 last:mb-0"
+                                    className="relative pl-10 mb-6 md:mb-10 last:mb-0"
                                 >
                                     <div
                                         className={`absolute left-0 top-7 timeline-dot z-10 ${current ? "bg-secondary" : ""}`}
                                     />
-
-                                    <div className="relative glass-card rounded-2xl p-6 md:p-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10">
-                                        <div>
-                                            <div className="flex flex-wrap items-center gap-2">
-                                                {current && (
-                                                    <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-0.5 text-xs font-medium text-secondary">
-                                                        <span className="relative flex h-2 w-2">
-                                                            <span className="absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60 motion-safe:animate-ping" />
-                                                            <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-                                                        </span>
-                                                        {item.year}
-                                                    </span>
-                                                )}
-                                                {!current && <span className="text-sm font-medium text-primary">{item.year}</span>}
-                                            </div>
-                                            <h4 className="font-serif text-xl font-medium mt-2 mb-1 text-foreground leading-snug">{item.title}</h4>
-                                            <p className="text-sm text-secondary font-medium">{item.institution}</p>
-
-                                            {item.stack && item.stack.length > 0 && (
-                                                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Stack">
-                                                    {item.stack.map((tech) => (
-                                                        <li
-                                                            key={tech}
-                                                            className="rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground"
-                                                        >
-                                                            {tech}
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            )}
-                                        </div>
-
-                                        <div className="mt-5 lg:mt-0">
-                                            {item.impact && (
-                                                <p className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
-                                                    <TrendingUp className="w-4 h-4 flex-shrink-0" />
-                                                    {item.impact}
-                                                </p>
-                                            )}
-                                            <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
-
-                                            {item.highlights && item.highlights.length > 0 && (
-                                                <ul className="mt-4 space-y-2">
-                                                    {item.highlights.map((highlight) => {
-                                                        // "Projeto: detalhe" → nome do projeto em negrito
-                                                        const match = highlight.match(/^([^:]{2,30}):\s(.+)$/);
-                                                        return (
-                                                            <li key={highlight} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                                <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-                                                                <span>
-                                                                    {match ? (
-                                                                        <>
-                                                                            <strong className="font-semibold text-foreground">{match[1]}</strong>: {match[2]}
-                                                                        </>
-                                                                    ) : (
-                                                                        highlight
-                                                                    )}
-                                                                </span>
-                                                            </li>
-                                                        );
-                                                    })}
-                                                </ul>
-                                            )}
-                                        </div>
-                                    </div>
+                                    <WorkCard item={item} current={current} />
                                 </motion.div>
                             );
                         })}
                     </div>
 
-                    <div className="mt-20">
+                    <div className="mt-14 md:mt-20">
                         <GroupHeading icon={GraduationCap} label={t.about.educationTitle} tone="primary" />
 
                         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
@@ -157,8 +180,8 @@ const AboutSection = () => {
                                         <h4 className="font-serif text-lg font-medium mt-1 text-foreground leading-snug">
                                             {item.title}
                                         </h4>
-                                        <p className="text-sm text-secondary font-medium mt-1 mb-2">{item.institution}</p>
-                                        <p className="text-muted-foreground text-sm">{item.description}</p>
+                                        <p className="text-sm text-secondary font-medium mt-1 md:mb-2">{item.institution}</p>
+                                        <p className="hidden md:block text-muted-foreground text-sm">{item.description}</p>
 
                                         {inProgress && (
                                             <div className="mt-auto pt-4">

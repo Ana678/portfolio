@@ -51,7 +51,7 @@ const ContactSection = () => {
     };
 
     return (
-        <section id="contact" className="py-24 md:py-32 relative overflow-hidden" ref={ref}>
+        <section id="contact" className="py-16 md:py-32 relative overflow-hidden" ref={ref}>
             <motion.div
                 className="absolute -top-20 -right-20 w-60 h-60 bg-primary/5 rounded-full blur-3xl"
                 initial={{ scale: 0 }}

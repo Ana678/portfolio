@@ -23,6 +23,8 @@ export const pt: Translations = {
         workTitle: "Experiência profissional",
         educationTitle: "Formação",
         inProgress: "em andamento",
+        showDetails: "Ver detalhes",
+        hideDetails: "Ver menos",
         timeline: [
             {
                 year: "2017 - 2021",
@@ -224,6 +226,8 @@ export const pt: Translations = {
             downloadArtifact: "Baixar artefato",
             gallery: "Galeria",
             close: "Fechar",
+            previous: "Anterior",
+            next: "Próximo",
         },
         projects: [
             {

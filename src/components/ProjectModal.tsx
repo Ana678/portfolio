@@ -3,7 +3,7 @@ import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle } from "@
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { AlertCircle, Lightbulb, Cpu, TrendingUp, FileText, Download, Github, Figma, Play } from "lucide-react";
+import { AlertCircle, Lightbulb, Cpu, TrendingUp, FileText, Download, Github, Figma, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectDetails } from "@/i18n/types";
 
 interface ProjectModalProps {
@@ -12,9 +12,12 @@ interface ProjectModalProps {
     project: ProjectDetails | null;
     images: string[];
     links?: { demo?: string; code?: string; figma?: string };
+    position?: { current: number; total: number };
+    onPrevious?: () => void;
+    onNext?: () => void;
 }
 
-const ProjectModal = ({ open, onOpenChange, project, images, links }: ProjectModalProps) => {
+const ProjectModal = ({ open, onOpenChange, project, images, links, position, onPrevious, onNext }: ProjectModalProps) => {
     const { t } = useLanguage();
     if (!project) return null;
     const m = t.portfolio.modal;
@@ -24,10 +27,16 @@ const ProjectModal = ({ open, onOpenChange, project, images, links }: ProjectMod
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent
-                className="w-[calc(100%-2rem)] max-w-4xl max-h-[85vh] overflow-hidden p-0 gap-0 rounded-2xl"
+                className="flex flex-col w-[calc(100%-2rem)] max-w-4xl max-h-[85vh] overflow-hidden p-0 gap-0 rounded-2xl bg-card"
+                onKeyDown={(e) => {
+                    // ← → trocam de projeto, exceto quando o foco está no carrossel de imagens
+                    if ((e.target as HTMLElement).closest("[aria-roledescription='carousel']")) return;
+                    if (e.key === "ArrowLeft") onPrevious?.();
+                    if (e.key === "ArrowRight") onNext?.();
+                }}
                 closeClassName="z-10 right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-background/90 text-foreground opacity-100 shadow-md backdrop-blur-sm data-[state=open]:bg-background/90 data-[state=open]:text-foreground [&>svg]:h-5 [&>svg]:w-5"
             >
-                <div className="max-h-[85vh] overflow-y-auto no-scrollbar">
+                <div key={project.title} className="flex-1 min-h-0 overflow-y-auto no-scrollbar">
                     {images.length > 0 && (
                         <div className="bg-muted relative">
                             <Carousel className="w-full" opts={{ loop: images.length > 1 }}>
@@ -196,6 +205,22 @@ const ProjectModal = ({ open, onOpenChange, project, images, links }: ProjectMod
                         </div>
                     </div>
                 </div>
+
+                {position && position.total > 1 && (
+                    <nav className="flex items-center justify-between gap-2 border-t border-border bg-card px-3 py-2.5 md:px-5">
+                        <Button variant="ghost" size="sm" onClick={onPrevious} className="gap-1">
+                            <ChevronLeft className="w-4 h-4" />
+                            {m.previous}
+                        </Button>
+                        <span className="text-xs text-muted-foreground tabular-nums">
+                            {position.current} / {position.total}
+                        </span>
+                        <Button variant="ghost" size="sm" onClick={onNext} className="gap-1">
+                            {m.next}
+                            <ChevronRight className="w-4 h-4" />
+                        </Button>
+                    </nav>
+                )}
             </DialogContent>
         </Dialog>
     );

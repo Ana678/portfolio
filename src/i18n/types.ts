@@ -55,6 +55,8 @@ interface AboutTranslations {
     workTitle: string;
     educationTitle: string;
     inProgress: string;
+    showDetails: string;
+    hideDetails: string;
     timeline: TimelineItem[];
 }
 
@@ -94,6 +96,8 @@ interface PortfolioModalTranslations {
     downloadArtifact: string;
     gallery: string;
     close: string;
+    previous: string;
+    next: string;
 }
 
 interface PortfolioTranslations {

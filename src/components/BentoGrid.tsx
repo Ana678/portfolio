@@ -5,9 +5,34 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Cpu, Brain, Heart, Bike, TreePine, Cat, PenTool, Computer, Server, Database } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-
 // Na mesma ordem das categorias em i18n: Front, Design, Back-end, Dados & Infra, Organização
 const categoryIcons = [Computer, PenTool, Server, Database, Brain];
+
+const CardHeader = ({
+    icon: Icon,
+    title,
+    subtitle,
+    tone = "primary",
+}: {
+    icon: typeof Cpu;
+    title: string;
+    subtitle?: string;
+    tone?: "primary" | "secondary";
+}) => (
+    <div className="flex items-center gap-3 mb-3">
+        <span
+            className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${tone === "secondary" ? "bg-secondary/20 text-secondary" : "bg-primary/10 text-primary"}`}
+        >
+            <Icon className="w-5 h-5" />
+        </span>
+        <div>
+            <h3 className="font-serif text-xl font-medium text-foreground leading-tight">{title}</h3>
+            {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
+        </div>
+    </div>
+);
+
+const cardHover = { scale: 1.02, y: -4 };
 
 const BentoGrid = () => {
     const { t } = useLanguage();
@@ -34,7 +59,7 @@ const BentoGrid = () => {
     const ActiveIcon = categoryIcons[activeCategory] ?? PenTool;
 
     return (
-        <section id="skills" className="py-24 md:py-32" ref={ref}>
+        <section id="skills" className="py-16 md:py-32" ref={ref}>
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     variants={containerVariants}
@@ -42,92 +67,45 @@ const BentoGrid = () => {
                     animate={isInView ? "visible" : "hidden"}
                     className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
                 >
-                    {/* Active Card - Large */}
                     <motion.div
                         variants={itemVariants}
-                        whileHover={{ scale: 1.02, y: -5 }}
+                        whileHover={cardHover}
                         transition={{ type: "spring", stiffness: 300 }}
-                        className="bento-card md:col-span-2 md:row-span-1 flex flex-col md:flex-row items-start gap-6 cursor-pointer"
+                        className="bento-card md:col-span-2 flex flex-col md:flex-row items-start gap-4 md:gap-5"
                     >
-                        {/* Icons na vertical */}
-                        <div className="flex flex-row md:flex-col gap-3 flex-shrink-0">
-                            <motion.div
-                                className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center"
-                                animate={{ scale: [1, 1.1, 1] }}
-                                transition={{ duration: 2, repeat: Infinity, delay: 0 }}
-                            >
-                                <Bike className="w-6 h-6 text-secondary" />
-                            </motion.div>
-                            <motion.div
-                                className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
-                                animate={{ scale: [1, 1.1, 1] }}
-                                transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-                            >
-                                <TreePine className="w-6 h-6 text-primary" />
-                            </motion.div>
-                            <motion.div
-                                className="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center"
-                                animate={{ scale: [1, 1.1, 1] }}
-                                transition={{ duration: 2, repeat: Infinity, delay: 0.6 }}
-                            >
-                                <Cat className="w-6 h-6 text-secondary" />
-                            </motion.div>
+                        <div className="flex flex-row md:flex-col gap-2 flex-shrink-0">
+                            {[
+                                { Icon: Bike, tone: "bg-secondary/20 text-secondary" },
+                                { Icon: TreePine, tone: "bg-primary/10 text-primary" },
+                                { Icon: Cat, tone: "bg-secondary/20 text-secondary" },
+                            ].map(({ Icon, tone }, i) => (
+                                <span key={i} className={`w-10 h-10 rounded-xl flex items-center justify-center ${tone}`}>
+                                    <Icon className="w-5 h-5" />
+                                </span>
+                            ))}
                         </div>
                         <div>
-                            <h3 className="font-serif text-2xl font-medium mb-2 text-foreground">
-                                {t.bento.active.title}
-                            </h3>
-                            <p className="text-muted-foreground leading-relaxed">
-                                {t.bento.active.description}
-                            </p>
+                            <h3 className="font-serif text-xl font-medium text-foreground leading-tight mb-3">{t.bento.active.title}</h3>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{t.bento.active.description}</p>
                         </div>
                     </motion.div>
 
-                    {/* Soft Skills Card */}
                     <motion.div
                         variants={itemVariants}
-                        whileHover={{ scale: 1.05, y: -5 }}
+                        whileHover={cardHover}
                         transition={{ type: "spring", stiffness: 300 }}
-                        className="bento-card flex flex-col items-center text-center cursor-pointer"
+                        className="bento-card"
                     >
-                        <motion.div
-                            className="w-14 h-14 rounded-full bg-secondary/20 flex items-center justify-center mb-4"
-                            animate={{ rotate: [0, 10, -10, 0] }}
-                            transition={{ duration: 3, repeat: Infinity }}
-                        >
-                            <Heart className="w-7 h-7 text-secondary" />
-                        </motion.div>
-                        <h3 className="font-serif text-xl font-medium mb-2 text-foreground">
-                            {t.bento.soft.title}
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                            {t.bento.soft.description}
-                        </p>
+                        <CardHeader icon={Heart} title={t.bento.soft.title} tone="secondary" />
+                        <p className="text-sm text-muted-foreground leading-relaxed">{t.bento.soft.description}</p>
                     </motion.div>
 
-                    {/* Tech Skills Card */}
                     <motion.div
                         variants={itemVariants}
                         transition={{ type: "spring", stiffness: 300 }}
                         className="bento-card md:col-span-2"
                     >
-                        <div className="flex items-center gap-3 mb-4">
-                            <motion.div
-                                className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center"
-                                animate={{ rotate: 360 }}
-                                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                            >
-                                <Cpu className="w-5 h-5 text-primary" />
-                            </motion.div>
-                            <div>
-                                <h3 className="font-serif text-xl font-medium text-foreground">
-                                    {t.bento.tech.title}
-                                </h3>
-                                <p className="text-xs text-muted-foreground mt-0.5">
-                                    {t.bento.tech.subtitle}
-                                </p>
-                            </div>
-                        </div>
+                        <CardHeader icon={Cpu} title={t.bento.tech.title} subtitle={t.bento.tech.subtitle} />
 
                         {/* Tabs de categorias */}
                         <div className="flex flex-wrap gap-2 mb-4 border-b border-border pb-3">
@@ -183,28 +161,14 @@ const BentoGrid = () => {
                         </div>
                     </motion.div>
 
-                    {/* AI Card */}
                     <motion.div
                         variants={itemVariants}
-                        whileHover={{ scale: 1.05, y: -5 }}
+                        whileHover={cardHover}
                         transition={{ type: "spring", stiffness: 300 }}
-                        className="bento-card flex flex-col cursor-pointer"
+                        className="bento-card"
                     >
-                        <motion.div
-                            className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4"
-                            animate={{
-                                boxShadow: ["0 0 0 0 rgba(107, 142, 119, 0)", "0 0 0 10px rgba(107, 142, 119, 0.2)", "0 0 0 0 rgba(107, 142, 119, 0)"]
-                            }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                        >
-                            <Brain className="w-6 h-6 text-primary" />
-                        </motion.div>
-                        <h3 className="font-serif text-xl font-medium mb-2 text-foreground">
-                            {t.bento.ai.title}
-                        </h3>
-                        <p className="text-muted-foreground text-sm">
-                            {t.bento.ai.description}
-                        </p>
+                        <CardHeader icon={Brain} title={t.bento.ai.title} />
+                        <p className="text-sm text-muted-foreground leading-relaxed">{t.bento.ai.description}</p>
                     </motion.div>
                 </motion.div>
             </div>

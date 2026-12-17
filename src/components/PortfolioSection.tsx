@@ -69,7 +69,7 @@ const PortfolioSection = () => {
     };
 
     return (
-        <section id="portfolio" className="py-24 md:py-32 bg-muted/30" ref={ref}>
+        <section id="portfolio" className="py-16 md:py-32 bg-muted/30" ref={ref}>
             <div className="container mx-auto px-4 md:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -106,7 +106,7 @@ const PortfolioSection = () => {
                                         onClick={() => setOpenIndex(index % t.portfolio.projects.length)}
                                         className="text-left w-full h-full outline-none"
                                     >
-                                        <div className="relative overflow-hidden rounded-2xl bg-background shadow-md transition-all duration-500 group-hover:shadow-lg h-full">
+                                        <div className="relative overflow-hidden rounded-2xl bg-card shadow-md transition-all duration-500 group-hover:shadow-lg h-full">
                                             <div className="h-48 md:h-56 w-full relative overflow-hidden">
                                                 {project.imgs.length > 0 ? (
                                                     <img
@@ -208,6 +208,9 @@ const PortfolioSection = () => {
                     code: activeProject?.code,
                     figma: activeProject?.figma
                 }}
+                position={openIndex !== null ? { current: openIndex + 1, total: t.portfolio.projects.length } : undefined}
+                onPrevious={() => setOpenIndex((i) => (i === null ? i : (i - 1 + t.portfolio.projects.length) % t.portfolio.projects.length))}
+                onNext={() => setOpenIndex((i) => (i === null ? i : (i + 1) % t.portfolio.projects.length))}
             />
         </section>
     );

@@ -27,7 +27,7 @@ const HeroSection = () => {
                     >
                         <motion.button
                             onClick={() => setIsModalOpen(true)}
-                            className="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full bg-gradient-to-br from-primary/20 to-secondary/30 flex items-center justify-center border-4 border-background shadow-xl overflow-hidden cursor-pointer group relative"
+                            className="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-primary/20 to-secondary/30 flex items-center justify-center border-4 border-background shadow-xl overflow-hidden cursor-pointer group relative"
                             whileHover={{ scale: 1.08 }}
                             whileTap={{ scale: 0.95 }}
                             transition={{ type: "spring", stiffness: 300 }}
