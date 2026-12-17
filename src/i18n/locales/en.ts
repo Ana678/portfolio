@@ -20,6 +20,9 @@ export const en: Translations = {
         title: "My Journey",
         intro:
             "I have been building software since 2022. Along the way I spent years working between design and engineering, and that product mindset is what I now bring to the systems I build and run in production.",
+        workTitle: "Professional experience",
+        educationTitle: "Education",
+        inProgress: "in progress",
         timeline: [
             {
                 year: "2017 - 2021",
@@ -44,6 +47,7 @@ export const en: Translations = {
                 description:
                     "I started as a web developer building systems for the compliance and electoral sectors, then moved to a product and UX/UI focus. This is where the product mindset I use in my current projects comes from.",
                 type: "work",
+                stack: ["PHP", "JavaScript", "PostgreSQL", "Figma"],
                 highlights: [
                     "End-to-end web systems development, from database modeling to the front end (PHP, JavaScript, PostgreSQL).",
                     "Requirements engineering and design of complex analytical dashboards, bridging product and development.",
@@ -57,6 +61,7 @@ export const en: Translations = {
                 description:
                     "Designing high-impact technological solutions for public health, with a strong focus on accessibility and patient journey efficiency.",
                 type: "work",
+                stack: ["Figma", "Design System", "Accessibility"],
                 highlights: [
                     "UX design for hospital management systems optimized to reduce triage times and accelerate critical care.",
                     "Created inclusive and cognitively friendly interfaces for healthcare professionals in high-pressure environments.",
@@ -70,6 +75,7 @@ export const en: Translations = {
                 description:
                     "I own three products for real clients end to end: product, design, development, infrastructure and maintenance.",
                 type: "work",
+                stack: ["React Native", "NestJS", "PWA", "Google Cloud Run"],
                 highlights: [
                     "Massas São José: mobile-first ordering PWA that has processed 2,300+ orders.",
                     "Tô Aqui Web: marketplace live in production, with a React Native app, NestJS API, payments and deployment on Google Cloud Run.",
@@ -84,6 +90,7 @@ export const en: Translations = {
                 description:
                     "I work on the new version of N-Edit, a route editor for electronic bus signs, migrating the legacy system into a monorepo that unifies Inova's ecosystem.",
                 type: "work",
+                stack: ["React", "Material UI", "Turborepo", "OAuth", "CI/CD"],
                 highlights: [
                     "React, Material UI and Turborepo, with shared components, unified login (OAuth) and per-environment CI/CD.",
                     "Technical documentation with ADRs, standardized issues and a code review workflow.",
@@ -118,8 +125,12 @@ export const en: Translations = {
                         { name: "TypeScript", explanation: "A safer version of JavaScript that helps catch errors before a site goes live, making everything more reliable." },
                         { name: "React", explanation: "A tool for building modern and interactive interfaces — many websites you use today are built with it." },
                         { name: "React Native", explanation: "Lets me build Android and iPhone apps with React, using a single codebase for both platforms." },
+                        { name: "Expo", explanation: "A toolkit that speeds up React Native work: test on a real phone instantly, publish to the stores, and ship updates easily." },
                         { name: "Next.js", explanation: "A turbocharged version of React: makes sites faster and helps them show up better in Google." },
                         { name: "Tailwind CSS", explanation: "A fast and elegant way to make sites beautiful without writing mountains of style code." },
+                        { name: "Material UI", explanation: "A library of ready-made components (buttons, tables, forms) that keeps the interface consistent and speeds up development." },
+                        { name: "TanStack Query", explanation: "Handles fetching, caching, and refreshing server data, so screens stay fast and always in sync." },
+                        { name: "PWA", explanation: "A website that works like an app: it can be installed on a phone, opens fast, and stays useful on a weak connection." },
                     ],
                 },
                 {
@@ -127,39 +138,55 @@ export const en: Translations = {
                     description: "Tools and practices I use to shape clear journeys, validate ideas, and improve end-to-end user experience.",
                     skills: [
                         { name: "Figma", explanation: "Where I design interfaces before coding. It lets me create and test layouts with the team." },
-                        { name: "Figjam", explanation: "A collaboration tool for creating and sharing design ideas and flows." },
+                        { name: "FigJam", explanation: "A collaborative whiteboard for mapping ideas, flows, and journeys with the team." },
+                        { name: "Design System", explanation: "A set of components, colors, and rules that keeps every screen of a product consistent and helps the team build faster." },
+                        { name: "Prototyping", explanation: "Building clickable versions of screens to test an idea with real people before investing in code." },
+                        { name: "User research & usability testing", explanation: "Talking to and watching the people who use a product to learn what works, what confuses them, and what needs to change." },
+                        { name: "Accessibility (WCAG)", explanation: "Making sure anyone can use the system, including people who rely on screen readers, keyboards, or have low vision." },
                     ],
                 },
                 {
-                    name: "Logic & Back-end",
-                    description: "Technical foundation for business rules, integrations, and data, ensuring stable, scalable, and secure systems.",
+                    name: "Back-end",
+                    description: "Technical foundation for business rules and integrations, ensuring stable, scalable, and secure systems.",
                     skills: [
                         { name: "Java", explanation: "A robust language used in large systems like banks and governments. Known for stability and security." },
-                        { name: "Python", explanation: "A simple and versatile language, great for automation, data analysis, and building AI tools." },
-                        { name: "C++", explanation: "A high-performance language used when speed matters, such as in games and critical systems." },
-                        { name: "NestJS", explanation: "A structured way to build the hidden part of systems (servers), keeping everything working smoothly behind the scenes." },
-                        { name: "Node.js", explanation: "Allows JavaScript to run on the server, the 'brain' that processes the site's information." },
+                        { name: "Spring Boot", explanation: "A foundation for building Java servers quickly, with the essentials already in place: security, database, and APIs." },
                         { name: "Spring Cloud", explanation: "A set of Java tools for building large systems split into small parts that communicate with each other." },
-                        { name: "Prisma", explanation: "Connects the server to the database in a safe, organized way, tracking every change to the data structure." },
-                        { name: "PostgreSQL", explanation: "A powerful and reliable database used when data must be well structured, such as records and transactions." },
-                        { name: "MongoDB", explanation: "A flexible database, ideal for storing information that changes shape often." },
+                        { name: "Node.js", explanation: "Allows JavaScript to run on the server, the 'brain' that processes the site's information." },
+                        { name: "NestJS", explanation: "A structured way to build the hidden part of systems (servers), keeping everything working smoothly behind the scenes." },
+                        { name: "Python", explanation: "A simple and versatile language, great for automation, data analysis, and building AI tools." },
                         { name: "API REST", explanation: "The bridge that lets different systems exchange information, like a waiter taking orders between tables and kitchen." },
+                        { name: "OpenAPI / Swagger", explanation: "Living API documentation: it shows everything the system offers and lets you try each call right in the browser." },
+                        { name: "OAuth & authentication", explanation: "Secure sign-in and control over who can access what, including signing in with Google or institutional accounts." },
+                        { name: "Prisma", explanation: "Connects the server to the database in a safe, organized way, tracking every change to the data structure." },
+                    ],
+                },
+                {
+                    name: "Data & Infra",
+                    description: "Where the data lives and how the system safely reaches the cloud, tested and deployed automatically.",
+                    skills: [
+                        { name: "PostgreSQL", explanation: "A powerful and reliable database used when data must be well structured, such as records and transactions." },
+                        { name: "MySQL", explanation: "A very popular relational database, behind a large share of the systems and websites on the web." },
+                        { name: "MongoDB", explanation: "A flexible database, ideal for storing information that changes shape often." },
+                        { name: "Firebase", explanation: "Ready-made Google services for sign-in, real-time database, and notifications, great for getting an app off the ground fast." },
                         { name: "Docker", explanation: "Packages the system so it runs the same everywhere — from my laptop to the cloud." },
+                        { name: "Google Cloud (Cloud Run)", explanation: "The cloud where I put systems live: they scale on their own with traffic, without me managing servers." },
                         { name: "CI/CD", explanation: "An automated pipeline that tests and deploys the system on every change, with no manual steps." },
-                        { name: "Automated testing", explanation: "Code that checks the system still works after every change, keeping bugs away from users." },
+                        { name: "GitHub Actions", explanation: "Where I build that pipeline: on every code change, GitHub runs the tests and ships the new version by itself." },
+                        { name: "Turborepo / monorepo", explanation: "Several projects (website, app, server) in one repository, sharing code with fast builds." },
+                        { name: "Automated testing (Vitest, e2e)", explanation: "Code that checks the system still works after every change — from isolated pieces to the full user flow — keeping bugs away from users." },
                     ],
                 },
                 {
                     name: "Organization & Methodology",
                     description: "Tools and practices I use to maintain focus, productivity, and quality in teamwork, even in complex projects.",
                     skills: [
-                        {
-                            name: "Scrum", explanation: "Scrum is an agile framework for managing complex projects, often used in software development. It emphasizes teamwork, accountability, and iterative progress toward a well-defined goal. In Scrum, work is divided into small, manageable pieces called 'sprints,' typically lasting 2-4 weeks. The team holds regular meetings to plan, review progress, and adapt to changes, ensuring that the project stays on track and delivers value quickly."
-                        },
-                        { name: "Kanban", explanation: "Kanban is a visual method for managing work as it moves through a process. It helps to visualize the workflow, limit work in progress, and maximize efficiency." },
-                        { name: "Git", explanation: "Git is a version control system that allows you to manage changes in your code and collaborate with others in an organized way." },
-                    ]
-                }
+                        { name: "Scrum", explanation: "An agile framework that splits work into short cycles (sprints), with frequent deliveries and constant adjustments with the team." },
+                        { name: "Kanban", explanation: "A simple visual method for organizing tasks and workflow, making sure things get done at the right time without overloading the team." },
+                        { name: "Git", explanation: "A version control system for managing code changes and collaborating with others in an organized way." },
+                        { name: "ADRs", explanation: "Short records of each important technical decision: what was decided, why, and which alternatives were left out." },
+                    ],
+                },
             ],
         },
         ai: {

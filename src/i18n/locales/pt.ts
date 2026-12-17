@@ -20,6 +20,9 @@ export const pt: Translations = {
         title: "Minha Trajetória",
         intro:
             "Desenvolvo software desde 2022. No caminho, passei anos atuando entre design e engenharia, e é essa visão de produto que hoje aplico aos sistemas que construo e mantenho em produção.",
+        workTitle: "Experiência profissional",
+        educationTitle: "Formação",
+        inProgress: "em andamento",
         timeline: [
             {
                 year: "2017 - 2021",
@@ -44,6 +47,7 @@ export const pt: Translations = {
                 description:
                     "Comecei como desenvolvedora de sistemas web para os setores de compliance e eleitoral e, depois, passei a atuar com foco em produto e UX/UI. Daqui vem a visão de produto que uso nos projetos de hoje.",
                 type: "work",
+                stack: ["PHP", "JavaScript", "PostgreSQL", "Figma"],
                 highlights: [
                     "Desenvolvimento de sistemas web de ponta a ponta, da modelagem do banco ao front-end (PHP, JavaScript, PostgreSQL).",
                     "Engenharia de requisitos e design de dashboards analíticos complexos, fazendo a ponte entre produto e desenvolvimento.",
@@ -57,6 +61,7 @@ export const pt: Translations = {
                 description:
                     "Projeto soluções tecnológicas de alto impacto para a saúde pública, com foco total na acessibilidade e na eficiência da jornada do paciente.",
                 type: "work",
+                stack: ["Figma", "Design System", "Acessibilidade"],
                 highlights: [
                     "Design de sistemas hospitalares otimizados para reduzir o tempo de triagem e acelerar o atendimento crítico.",
                     "Criação de interfaces inclusivas e cognitivamente amigáveis para profissionais de saúde em ambientes de alta pressão.",
@@ -70,6 +75,7 @@ export const pt: Translations = {
                 description:
                     "Sou responsável de ponta a ponta (produto, design, desenvolvimento, infraestrutura e manutenção) por três produtos para clientes reais.",
                 type: "work",
+                stack: ["React Native", "NestJS", "PWA", "Google Cloud Run"],
                 highlights: [
                     "Massas São José: PWA de pedidos mobile-first, com mais de 2.300 pedidos processados.",
                     "Tô Aqui Web: marketplace publicado em produção, com app em React Native, API em NestJS, pagamentos e deploy no Google Cloud Run.",
@@ -84,6 +90,7 @@ export const pt: Translations = {
                 description:
                     "Atuo na nova versão do N-Edit, editor de roteiros para painéis eletrônicos de ônibus, migrando o sistema legado para um monorepo que unifica o ecossistema da Inova.",
                 type: "work",
+                stack: ["React", "Material UI", "Turborepo", "OAuth", "CI/CD"],
                 highlights: [
                     "React, Material UI e Turborepo, com componentes compartilhados, login unificado (OAuth) e CI/CD por ambiente.",
                     "Documentação técnica com ADRs, issues padronizadas e fluxo de revisão de código.",
@@ -118,8 +125,12 @@ export const pt: Translations = {
                         { name: "TypeScript", explanation: "Versão mais segura do JavaScript: ajuda a evitar erros antes do site ir para o ar, deixando tudo mais confiável." },
                         { name: "React", explanation: "Ferramenta para construir interfaces modernas e interativas — quase todos os sites que você usa hoje são feitos com ela." },
                         { name: "React Native", explanation: "Permite criar aplicativos para Android e iPhone usando React, com um único código para as duas plataformas." },
+                        { name: "Expo", explanation: "Kit que acelera o desenvolvimento de apps em React Native: testar no celular na hora, publicar nas lojas e atualizar sem complicação." },
                         { name: "Next.js", explanation: "Versão turbinada do React: deixa sites mais rápidos e ajuda a aparecer melhor no Google." },
                         { name: "Tailwind CSS", explanation: "Forma rápida e elegante de deixar sites bonitos, sem precisar escrever montanhas de código de estilo." },
+                        { name: "Material UI", explanation: "Biblioteca de componentes prontos (botões, tabelas, formulários) que mantém a interface consistente e acelera o desenvolvimento." },
+                        { name: "TanStack Query", explanation: "Cuida de buscar, guardar e atualizar os dados que vêm do servidor, deixando as telas rápidas e sempre sincronizadas." },
+                        { name: "PWA", explanation: "Site que funciona como aplicativo: pode ser instalado no celular, abre rápido e continua útil mesmo com internet fraca." },
                     ],
                 },
                 {
@@ -127,38 +138,55 @@ export const pt: Translations = {
                     description: "Ferramentas e práticas que uso para projetar jornadas claras, validar ideias e melhorar a experiência de ponta a ponta.",
                     skills: [
                         { name: "Figma", explanation: "Onde desenho as telas antes de programar. Permite criar e testar o design com toda a equipe." },
-                        { name: "Figjam", explanation: "Ferramenta de colaboração para criar e compartilhar ideias de design e fluxos." },
-
+                        { name: "FigJam", explanation: "Quadro colaborativo para mapear ideias, fluxos e jornadas junto com a equipe." },
+                        { name: "Design System", explanation: "Conjunto de componentes, cores e regras que mantém todas as telas de um produto coerentes e faz a equipe construir mais rápido." },
+                        { name: "Prototipação", explanation: "Criar versões navegáveis das telas para testar a ideia com pessoas reais antes de investir em código." },
+                        { name: "Pesquisa & testes de usabilidade", explanation: "Conversar e observar quem usa o produto para descobrir o que funciona, o que confunde e o que precisa mudar." },
+                        { name: "Acessibilidade (WCAG)", explanation: "Garantir que qualquer pessoa consiga usar o sistema, inclusive quem usa leitor de tela, teclado ou tem baixa visão." },
                     ],
                 },
                 {
-                    name: "Lógica & Back-end",
-                    description: "Base técnica para regras de negócio, integrações e dados, garantindo sistemas estáveis, escaláveis e seguros.",
+                    name: "Back-end",
+                    description: "Base técnica para regras de negócio e integrações, garantindo sistemas estáveis, escaláveis e seguros.",
                     skills: [
                         { name: "Java", explanation: "Linguagem robusta usada em sistemas grandes (bancos, governos). Conhecida por ser estável e segura." },
-                        { name: "Python", explanation: "Linguagem simples e versátil, ótima para automatizar tarefas, analisar dados e construir IA." },
-                        { name: "C++", explanation: "Linguagem de alta performance usada quando precisa de muita velocidade, como em jogos e sistemas críticos." },
-                        { name: "NestJS", explanation: "Estrutura organizada para criar a parte 'invisível' dos sistemas (servidores), garantindo que tudo funcione bem por trás." },
-                        { name: "Node.js", explanation: "Permite usar JavaScript no servidor, ou seja, no 'cérebro' que processa as informações do site." },
+                        { name: "Spring Boot", explanation: "Base para criar servidores em Java rapidamente, já com o essencial configurado: segurança, banco de dados e APIs." },
                         { name: "Spring Cloud", explanation: "Conjunto de ferramentas em Java para construir sistemas grandes divididos em pequenas partes que conversam entre si." },
-                        { name: "Prisma", explanation: "Ferramenta que conecta o servidor ao banco de dados de forma segura e organizada, controlando cada mudança na estrutura dos dados." },
-                        { name: "PostgreSQL", explanation: "Banco de dados poderoso e confiável, usado quando os dados precisam ser bem estruturados (ex: cadastros, transações)." },
-                        { name: "MongoDB", explanation: "Banco de dados flexível, ideal para guardar informações que mudam de formato com frequência." },
+                        { name: "Node.js", explanation: "Permite usar JavaScript no servidor, ou seja, no 'cérebro' que processa as informações do site." },
+                        { name: "NestJS", explanation: "Estrutura organizada para criar a parte 'invisível' dos sistemas (servidores), garantindo que tudo funcione bem por trás." },
+                        { name: "Python", explanation: "Linguagem simples e versátil, ótima para automatizar tarefas, analisar dados e construir IA." },
                         { name: "API REST", explanation: "É a 'ponte' que permite que diferentes sistemas troquem informações entre si — como um garçom levando pedidos." },
+                        { name: "OpenAPI / Swagger", explanation: "Documentação viva da API: mostra tudo o que o sistema oferece e permite testar cada chamada direto no navegador." },
+                        { name: "OAuth & autenticação", explanation: "Login seguro e controle de quem pode acessar o quê, inclusive entrar com contas como Google ou da própria instituição." },
+                        { name: "Prisma", explanation: "Ferramenta que conecta o servidor ao banco de dados de forma segura e organizada, controlando cada mudança na estrutura dos dados." },
+                    ],
+                },
+                {
+                    name: "Dados & Infra",
+                    description: "Onde os dados moram e como o sistema chega com segurança até a nuvem, testado e publicado de forma automática.",
+                    skills: [
+                        { name: "PostgreSQL", explanation: "Banco de dados poderoso e confiável, usado quando os dados precisam ser bem estruturados (ex: cadastros, transações)." },
+                        { name: "MySQL", explanation: "Banco de dados relacional muito popular, presente em boa parte dos sistemas e sites da web." },
+                        { name: "MongoDB", explanation: "Banco de dados flexível, ideal para guardar informações que mudam de formato com frequência." },
+                        { name: "Firebase", explanation: "Serviços prontos do Google para login, banco de dados em tempo real e notificações, ótimos para tirar um app do papel rápido." },
                         { name: "Docker", explanation: "Empacota o sistema para que ele rode igual em qualquer lugar — do meu computador até a nuvem." },
+                        { name: "Google Cloud (Cloud Run)", explanation: "Nuvem onde coloco sistemas no ar: eles escalam sozinhos conforme o número de acessos, sem eu gerenciar servidores." },
                         { name: "CI/CD", explanation: "Esteira automática que testa e publica o sistema a cada mudança, sem processos manuais." },
-                        { name: "Testes automatizados", explanation: "Códigos que verificam se o sistema continua funcionando a cada alteração, evitando que erros cheguem ao usuário." },
+                        { name: "GitHub Actions", explanation: "Onde monto essa esteira: a cada alteração no código, o GitHub roda os testes e publica a nova versão sozinho." },
+                        { name: "Turborepo / monorepo", explanation: "Vários projetos (site, app, servidor) num só repositório, compartilhando código e com builds rápidos." },
+                        { name: "Testes automatizados (Vitest, e2e)", explanation: "Códigos que verificam se o sistema continua funcionando a cada alteração — das peças isoladas ao fluxo completo do usuário —, evitando que erros cheguem a quem usa." },
                     ],
                 },
                 {
                     name: "Organização & Metodologia",
                     description: "Ferramentas e práticas que aplico para manter o foco, a produtividade e a qualidade do trabalho em equipe, mesmo em projetos complexos.",
                     skills: [
-                        { name: "Scrum", explanation: "Consiste em uma metodologia ágil para gerenciar projetos  utilizado para gerenciar projetos complexos de forma organizada, rápida e colaborativa." },
-                        { name: "Kanban", explanation: "O Kanban é um método visual simples para organizar tarefas e gerenciar o fluxo de trabalho, garantindo que as coisas sejam feitas na hora certa, sem sobrecarregar a equipe. " },
-                        { name: "Git", explanation: "É um sistema de controle de versão que permite gerenciar alterações no código e trabalhar em equipe de forma organizada." },
-                    ]
-                }
+                        { name: "Scrum", explanation: "Metodologia ágil que divide o trabalho em ciclos curtos (sprints), com entregas frequentes e ajustes constantes junto com a equipe." },
+                        { name: "Kanban", explanation: "Método visual simples para organizar tarefas e o fluxo de trabalho, garantindo que as coisas sejam feitas na hora certa, sem sobrecarregar a equipe." },
+                        { name: "Git", explanation: "Sistema de controle de versão que permite gerenciar alterações no código e trabalhar em equipe de forma organizada." },
+                        { name: "ADRs", explanation: "Registros curtos de cada decisão técnica importante: o que foi decidido, por quê e quais alternativas ficaram de fora." },
+                    ],
+                },
             ],
         },
         ai: {

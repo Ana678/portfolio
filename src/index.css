@@ -246,3 +246,52 @@
         animation: none !important;
     }
 }
+
+/* ===== Textura de papel animada (granulado), atrás do conteúdo ===== */
+body::after,
+.paper-grain::after,
+.paper-grain-local::after {
+    content: "";
+    position: fixed;
+    inset: -100px;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.41  0 0 0 0 0.57  0 0 0 0 0.46  12 0 0 0 -7.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    opacity: 0.4;
+    animation: paper-grain 0.5s steps(1, end) infinite;
+}
+
+.paper-grain-local {
+    position: relative;
+    isolation: isolate;
+}
+
+.paper-grain-local::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.dark body::after,
+.dark .paper-grain::after,
+.dark .paper-grain-local::after {
+    opacity: 0.35;
+    filter: invert(1);
+}
+
+@keyframes paper-grain {
+    0%   { background-position: 0 0; }
+    25%  { background-position: -40px 60px; }
+    50%  { background-position: 70px -30px; }
+    75%  { background-position: -90px -80px; }
+    100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after,
+    .paper-grain::after,
+    .paper-grain-local::after {
+        animation: none;
+    }
+}

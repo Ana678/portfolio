@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Cpu, Brain, Heart, Bike, TreePine, Cat, PenTool, Computer, Server } from "lucide-react";
+import { Cpu, Brain, Heart, Bike, TreePine, Cat, PenTool, Computer, Server, Database } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 
-const categoryIcons = [Computer, PenTool, Server, Brain];
+// Na mesma ordem das categorias em i18n: Front, Design, Back-end, Dados & Infra, Organização
+const categoryIcons = [Computer, PenTool, Server, Database, Brain];
 
 const BentoGrid = () => {
     const { t } = useLanguage();
@@ -39,7 +40,7 @@ const BentoGrid = () => {
                     variants={containerVariants}
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto"
+                    className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6"
                 >
                     {/* Active Card - Large */}
                     <motion.div

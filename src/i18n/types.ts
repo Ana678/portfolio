@@ -46,11 +46,15 @@ interface TimelineItem {
     type: "education" | "work";
     highlights?: string[];
     impact?: string;
+    stack?: string[];
 }
 
 interface AboutTranslations {
     title: string;
     intro: string;
+    workTitle: string;
+    educationTitle: string;
+    inProgress: string;
     timeline: TimelineItem[];
 }
 

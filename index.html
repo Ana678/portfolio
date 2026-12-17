@@ -46,12 +46,24 @@
         "sameAs": ["https://linkedin.com/in/ana678", "https://github.com/Ana678"]
       }
     </script>
+    <script>
+      if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <style>
+      html { background: hsl(60 9% 97%); }
+      html.dark { background: hsl(220 15% 10%); }
+      /* Conteúdo para buscadores/ATS: continua no HTML, mas não aparece na tela */
+      .seo-fallback {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+    </style>
   </head>
 
   <body>
     <!-- Conteúdo estático para buscadores, ATS e prévias de link; o React substitui este bloco ao carregar. -->
     <div id="root">
-      <main style="max-width: 720px; margin: 48px auto; padding: 0 16px; font-family: system-ui, sans-serif; line-height: 1.6;">
+      <main class="seo-fallback">
         <h1>Ana Carolina</h1>
         <p><strong>Desenvolvedora Full Stack</strong> | React · React Native · Node.js (NestJS) · TypeScript · PostgreSQL</p>
         <p>Desenvolvedora full stack desde 2022, com forte bagagem em produto e UX/UI. Atuo no Instituto Metrópole Digital (IMD/UFRN) na modernização dos sistemas da Inova Sistemas Eletrônicos e sou responsável, de ponta a ponta, por produtos para clientes reais.</p>

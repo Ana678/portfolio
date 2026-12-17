@@ -17,7 +17,7 @@ const HeroSection = () => {
             </div>
 
             <div className="container mx-auto px-4 md:px-6 relative z-10">
-                <div className="max-w-[80%] mx-auto text-center">
+                <div className="md:max-w-[80%] mx-auto text-center">
                     {/* Photo - clickable */}
                     <motion.div
                         initial={{ scale: 0.8, opacity: 0 }}

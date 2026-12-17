@@ -73,7 +73,7 @@ const GrowingVine = () => {
   const terLeaf4Opacity = useTransform(scrollYProgress, [0.90, 0.95], [0, 1]); // Era 0.85
 
   return (
-    <div className="fixed left-[4px] md:left-[42px] top-[26px] md:top-[14px] z-90 pointer-events-none">
+    <div className="hidden md:block fixed md:left-[42px] md:top-[14px] z-90 pointer-events-none">
       <motion.svg
         viewBox="0 0 110 1800"
         fill="none"

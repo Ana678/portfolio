@@ -7,13 +7,15 @@ import PortfolioSection from "@/components/PortfolioSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import GlassVase from "@/components/decorative/GlassVase";
+import LoadingScreen from "@/components/LoadingScreen";
 
 const Index = () => {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-background relative">
+      <div className="min-h-screen relative">
+        <LoadingScreen />
         <Header />
-        <main className="pl-16 md:pl-24">
+        <main className="md:pl-24">
           <HeroSection />
           <AboutSection />
           <BentoGrid />

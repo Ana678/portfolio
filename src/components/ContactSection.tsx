@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Mail, Phone, Linkedin, Github } from "lucide-react";
+import PerchedCat from "./PerchedCat";
 
 const ContactSection = () => {
     const { t } = useLanguage();
@@ -15,7 +16,8 @@ const ContactSection = () => {
             label: t.contact.email,
             href: "mailto:anaaraujo.dev@gmail.com",
             value: "anaaraujo.dev@gmail.com",
-            getInTouch: "Mandar Email"
+            getInTouch: "Mandar Email",
+            cat: true,
         },
         {
             icon: Linkedin,
@@ -75,7 +77,7 @@ const ContactSection = () => {
                     variants={containerVariants}
                     initial="hidden"
                     animate={isInView ? "visible" : "hidden"}
-                    className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto"
+                    className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6"
                 >
                     {contacts.map((contact, index) => (
                         <ContactCard key={index} contact={contact} variants={itemVariants} t={t} />
@@ -93,6 +95,7 @@ interface ContactCardProps {
         href: string;
         value: string;
         getInTouch: string;
+        cat?: boolean;
     };
     variants: any;
     t: any;
@@ -113,6 +116,9 @@ const ContactCard = ({ contact, variants, t }: ContactCardProps) => {
             whileHover={{ scale: 1.03, y: -5 }}
             transition={{ duration: 0.3 }}
         >
+            {contact.cat && (
+                <PerchedCat className="absolute z-20 right-8 w-[72px] md:w-20 -top-[43px] md:-top-[48px]" />
+            )}
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
                 <contact.icon className="w-6 h-6 text-primary" />
             </div>
